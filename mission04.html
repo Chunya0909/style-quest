@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STYLE QUEST: MISSION 04 - Future Plans</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--red:#e63946;--blue:#1d6fe0;--yellow:#ffc300;--navy:#14213d;--green:#2a9d4a;--paper:#fff8e6;--ink:#1f2937;--muted:#5b6b82}
+body{font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;color:var(--ink);min-height:100vh;display:flex;flex-direction:column;
+ background:#ffe9a8;background-image:radial-gradient(#ffd35c 2.2px,transparent 2.3px),linear-gradient(#fff3cf 1px,transparent 1px),linear-gradient(90deg,#fff3cf 1px,transparent 1px);background-size:34px 34px,34px 34px,34px 34px}
+header{background:var(--navy);padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:6;box-shadow:0 4px 0 #00000033}
+.logo{font-weight:900;font-size:21px;color:#fff;letter-spacing:.5px}.logo span{color:var(--yellow)}
+.stat{background:#fff;border:3px solid var(--yellow);border-radius:12px;padding:3px 14px;font-weight:900;font-size:16px;box-shadow:0 3px 0 #00000044}
+.stat b{color:var(--red)}
+.progress-wrap{flex:1;min-width:90px;height:16px;background:#ffffff33;border:2px solid #fff;border-radius:99px;overflow:hidden}
+#progress{height:100%;width:10%;background:repeating-linear-gradient(45deg,var(--red) 0 14px,var(--yellow) 14px 28px);transition:width .35s}
+.btn{border:3px solid var(--navy);cursor:pointer;font-weight:900;font-size:16px;padding:8px 18px;border-radius:14px;color:#fff;background:var(--blue);box-shadow:0 4px 0 var(--navy);font-family:inherit}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--navy)}
+.btn.red{background:var(--red)}.btn.yellow{background:var(--yellow);color:var(--navy)}.btn.green{background:var(--green)}
+.btn.ghost{background:#fff;color:var(--navy)}
+.btn.sel{background:var(--red);color:#fff}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.pills{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;padding:12px 10px 2px}
+.pill{border:3px solid var(--navy);background:#fff;color:var(--muted);font-weight:900;font-size:15px;padding:6px 14px;border-radius:12px;cursor:pointer;box-shadow:0 3px 0 var(--navy);font-family:inherit}
+.pill.on{background:var(--yellow);color:var(--navy)}
+.pill.done{background:#d9f5e0;color:var(--green)}
+main{flex:1;width:min(1180px,100%);margin:0 auto;padding:16px}
+.stage{display:none;background:var(--paper);border:4px solid var(--navy);border-radius:24px;box-shadow:8px 8px 0 #14213d33;padding:clamp(18px,3vw,38px);text-align:center;animation:pop .3s ease;min-height:560px}
+.stage.active{display:block}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h1{font-size:clamp(42px,7vw,78px);color:var(--red);line-height:1.05;text-shadow:3px 3px 0 var(--yellow)}
+h2{font-size:clamp(27px,4vw,44px);color:var(--navy);margin-bottom:8px}
+h2 .p{color:var(--red)}
+.sub{font-size:clamp(16px,2.1vw,23px);color:var(--muted);margin-bottom:16px;line-height:1.55}
+.big{font-size:clamp(21px,3vw,34px);line-height:1.55;font-weight:800}
+.row{display:flex;gap:11px;flex-wrap:wrap;justify-content:center;align-items:center}
+.say{cursor:pointer}.say:hover{filter:brightness(1.12)}
+.hints{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:16px}
+.hint{font-size:15px;background:#fff;border:2px dashed var(--blue);border-radius:10px;padding:6px 12px;color:#24508f}
+.hint b{color:var(--red)}
+.panel{background:#fff;border:3px solid var(--navy);border-radius:18px;padding:18px 22px;max-width:980px;margin:0 auto;text-align:left;box-shadow:5px 5px 0 #14213d22}
+.alert{background:#fff1f2;border:4px solid var(--red);border-radius:18px;padding:20px 26px;max-width:900px;margin:0 auto;box-shadow:6px 6px 0 #e6394633}
+.sentence{background:#eaf2ff;border:3px solid var(--blue);border-radius:18px;padding:18px 24px;font-size:clamp(23px,3.4vw,40px);font-weight:900;color:var(--navy);max-width:960px;margin:16px auto;cursor:pointer;box-shadow:5px 5px 0 #1d6fe033}
+.feedback{min-height:34px;font-weight:900;color:var(--green);font-size:clamp(16px,2.1vw,22px);margin-top:12px}
+.opt{display:inline-block;margin:5px;border:3px solid var(--navy);background:#fff;color:var(--ink);font-weight:900;font-size:clamp(17px,2.2vw,25px);padding:10px 22px;border-radius:14px;cursor:pointer;font-family:inherit;box-shadow:0 4px 0 var(--navy)}
+.opt.right{background:var(--green);color:#fff}
+.opt.wrong{background:var(--red);color:#fff;animation:shake .3s}
+.opt:disabled{cursor:default}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.grid{display:grid;gap:13px}
+.kw-grid{grid-template-columns:repeat(3,1fr);max-width:980px;margin:0 auto}
+.act-grid{grid-template-columns:repeat(4,1fr);max-width:1000px;margin:0 auto}
+.brick{border:3px solid var(--navy);border-radius:18px;padding:18px 10px;cursor:pointer;font-family:inherit;transition:.15s;box-shadow:0 5px 0 var(--navy);background:#fff}
+.brick:hover{transform:translateY(-3px)}
+.brick .emo{font-size:clamp(38px,5vw,56px);line-height:1.15}
+.brick .w{font-size:clamp(18px,2.4vw,27px);font-weight:900;color:var(--navy)}
+.brick .zh{font-size:16px;color:var(--muted);min-height:22px}
+.brick .ex{display:none;font-size:16px;color:#24508f;margin-top:6px;line-height:1.45}
+.brick.open .ex{display:block}
+.brick.open{border-color:var(--green)}
+.brick.c1{background:#ffe3e6}.brick.c2{background:#dbeafe}.brick.c3{background:#fef3c7}.brick.c4{background:#dcfce7}
+.route{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center;margin:16px auto;max-width:1040px}
+.stop{border:3px dashed var(--navy);background:#fff;border-radius:16px;padding:14px 18px;font-weight:900;font-size:clamp(17px,2.3vw,25px);cursor:pointer;font-family:inherit;min-width:150px}
+.stop small{display:block;font-size:14px;color:var(--muted);font-weight:700}
+.stop.lit{border-style:solid;background:var(--yellow);box-shadow:0 5px 0 var(--navy)}
+.arrow{font-size:28px;font-weight:900;color:var(--red)}
+.cal{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;max-width:980px;margin:0 auto}
+.day{border:3px solid var(--navy);border-radius:16px;background:#fff;padding:14px;cursor:pointer;font-family:inherit;box-shadow:0 5px 0 var(--navy)}
+.day .d{font-weight:900;font-size:20px;color:var(--blue)}
+.day .a{font-size:clamp(17px,2.2vw,24px);font-weight:900;margin-top:4px}
+.day.right{background:#dcfce7}.day.wrong{background:#ffe3e6;animation:shake .3s}
+.emoji-big{font-size:clamp(80px,13vw,150px);line-height:1.15}
+.streak{font-size:clamp(19px,2.6vw,28px);font-weight:900;color:var(--red)}
+.chiprow{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+.chiprow .lbl{font-weight:900;font-size:17px;color:var(--muted);align-self:center;min-width:86px;text-align:right}
+.chip{border:3px solid var(--navy);background:#fff;border-radius:99px;padding:8px 18px;font-weight:900;font-size:clamp(16px,2.1vw,22px);cursor:pointer;font-family:inherit;box-shadow:0 3px 0 var(--navy)}
+.chip.sel{background:var(--yellow)}
+.cert{display:none;background:#fff;border:5px double var(--red);border-radius:20px;padding:28px;max-width:760px;margin:18px auto}
+.cert.show{display:block;animation:pop .4s ease}
+.stamp{display:inline-block;border:4px solid var(--red);color:var(--red);font-weight:900;font-size:26px;padding:6px 22px;border-radius:12px;transform:rotate(-6deg);margin:10px 0}
+footer{display:flex;gap:12px;justify-content:center;align-items:center;padding:14px;flex-wrap:wrap}
+#pageInfo{font-weight:900;font-size:17px;color:var(--navy)}
+.modal{display:none;position:fixed;inset:0;background:#14213dcc;z-index:20;padding:26px;overflow:auto}
+.modal.show{display:block}
+.modal .box{background:var(--paper);border:4px solid var(--navy);border-radius:22px;max-width:900px;margin:0 auto;padding:24px;text-align:center}
+.ov{display:inline-block;margin:6px;border:3px solid var(--navy);background:#fff;border-radius:14px;padding:14px 18px;font-weight:900;font-size:17px;cursor:pointer;font-family:inherit;box-shadow:0 4px 0 var(--navy)}
+.ov:hover{background:var(--yellow)}
+@media(max-width:760px){.kw-grid,.cal{grid-template-columns:repeat(2,1fr)}.act-grid{grid-template-columns:repeat(2,1fr)}.chiprow .lbl{min-width:0}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">STYLE <span>QUEST</span> 04</div>
+  <div class="stat">⭐ XP <b id="xp">0</b></div>
+  <div class="stat">🏅 徽章 <b id="badges">0/6</b></div>
+  <div class="progress-wrap"><div id="progress"></div></div>
+  <button class="btn ghost" id="overviewBtn">🗺️ 總覽</button>
+  <button class="btn ghost" id="rateBtn">🔊 語速 1.0x</button>
+  <button class="btn ghost" id="soundBtn">🎵 音效：開</button>
+  <button class="btn ghost" id="fsBtn">⛶ 全螢幕</button>
+</header>
+<nav class="pills" id="pills"></nav>
+<main id="main"></main>
+<footer>
+  <button class="btn ghost" id="prevBtn">⬅ 上一關</button>
+  <span id="pageInfo"></span>
+  <button class="btn red" id="nextBtn">下一關 ➡</button>
+</footer>
+<div class="modal" id="overview"><div class="box">
+  <h2>🗺️ 救援地圖總覽</h2>
+  <p class="sub">點任一關卡直接跳過去（教師導覽用）</p>
+  <div id="ovList"></div>
+  <p style="margin-top:16px"><button class="btn" id="ovClose">關閉</button></p>
+</div></div>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+let xp=0,badges=0,rate=1,sound=true,cur=0;
+const stages=[
+ {name:"0 救援開始"},{name:"1 任務警報"},{name:"2 關鍵字偵探"},{name:"3 行事曆路線"},
+ {name:"4 計畫密碼"},{name:"5 活動字彙"},{name:"6 肢體猜猜看"},{name:"7 計畫達人"},
+ {name:"8 will or going to"},{name:"9 蓋章結算"}];
+const done=new Set();
+function addXP(n){xp+=n;$("#xp").textContent=xp;beep(880,.07);}
+function addBadge(){if(badges<6){badges++;$("#badges").textContent=badges+"/6";}}
+function markDone(i){done.add(i);renderPills();}
+let AC=null;
+function beep(f,d){if(!sound)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+ const o=AC.createOscillator(),g=AC.createGain();o.type="square";o.frequency.value=f;
+ g.gain.setValueAtTime(.06,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);
+ o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+d);}catch(e){}}
+function say(t){try{if(!window.speechSynthesis)return;speechSynthesis.cancel();
+ const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=rate;speechSynthesis.speak(u);}catch(e){}}
+function hints(a1,a2,b1){return `<div class="hints"><span class="hint"><b>A1</b> ${a1}</span><span class="hint"><b>A2</b> ${a2}</span><span class="hint"><b>B1–B2</b> ${b1}</span></div>`;}
+function quizHTML(id,items){return items.map((q,i)=>`<div class="panel" style="margin-bottom:12px" data-q="${i}">
+ <p class="big say" data-say="${q.say||q.q.replace(/___/g,'blank')}">🔊 ${q.q}</p>
+ <div class="row" style="justify-content:flex-start;margin-top:8px">${q.opts.map(o=>`<button class="opt" data-a="${o}">${o}</button>`).join("")}</div>
+ <p class="feedback" style="text-align:left"></p></div>`).join("");}
+function bindQuiz(id,items,onAll){let solved=0;const root=document.getElementById(id);
+ items.forEach((q,i)=>{const panel=root.querySelector(`[data-q="${i}"]`);
+  panel.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+   if(panel.dataset.ok)return;
+   if(b.dataset.a===q.ans){panel.dataset.ok=1;b.classList.add("right");
+    panel.querySelectorAll(".opt").forEach(x=>x.disabled=true);
+    panel.querySelector(".feedback").textContent="✅ "+(q.why||"答對了！");addXP(30);say(q.say||q.q.replace("___",q.ans));
+    if(++solved===items.length&&onAll)onAll();}
+   else{b.classList.add("wrong");beep(200,.15);
+    panel.querySelector(".feedback").textContent="❌ 再想想："+(q.tip||"");}});});}
+
+const M=$("#main");
+M.innerHTML=`
+<!-- Stage 0 -->
+<section class="stage">
+ <p style="font-size:52px">🆘 👗 🗓️ 🎤</p>
+ <h1>RESCUE MIA!</h1>
+ <p class="big" style="color:var(--blue)">MISSION 04 · Future Plans 未來計畫大救援</p>
+ <div class="alert" style="margin-top:16px">
+  <p class="big say" data-say="Help! I am going to have a fashion show this weekend, but my clothes are not ready!">🔊 "Help! I am going to have a fashion show this weekend, but my clothes are not ready!"</p>
+  <p class="sub" style="margin:8px 0 0">Mia 這週末要辦時裝秀，可是衣服還沒準備好！用 <b>will</b> 和 <b>be going to</b> 幫她排好救援計畫。</p>
+ </div>
+ <p style="margin-top:20px"><button class="btn red" id="startBtn" style="font-size:24px;padding:14px 42px">▶ 開始救援 START</button></p>
+ ${hints("跟讀求救句","說出 this weekend 是什麼時候","用英文預測：What will Mia do?")}
+</section>
+
+<!-- Stage 1 -->
+<section class="stage">
+ <h2>🚨 Stage 1 · 任務警報 <span class="p">Mission Alert</span></h2>
+ <p class="sub">讀 Mia 的求救訊息，回答問題解鎖第一枚徽章（+50 XP）</p>
+ <div class="alert">
+  <p class="big say" data-say="Hi, I am Mia. I am going to have a fashion show this Saturday. But my red dress is too big, and I don't have any shoes for the show. Will you help me?">🔊 "Hi, I am Mia. I am going to have a fashion show <u>this Saturday</u>. But my red dress is too big, and I don't have any shoes for the show. Will you help me?"</p>
+  <p class="sub" style="margin:8px 0 0">嗨，我是 Mia。這星期六我要辦時裝秀，但紅洋裝太大件，也沒有秀要穿的鞋子。你願意幫我嗎？</p>
+ </div>
+ <div id="quiz1" style="margin-top:16px"></div>
+ ${hints("找 this Saturday","注意 be going to + 動詞","推論：Mia 需要哪兩樣東西？")}
+</section>
+
+<!-- Stage 2 -->
+<section class="stage">
+ <h2>🔍 Stage 2 · 關鍵字偵探 <span class="p">Keyword Detective</span></h2>
+ <p class="sub">點未來時間詞卡看中文義，再回答兩題</p>
+ <div class="grid kw-grid" id="kwGrid"></div>
+ <p class="feedback" id="kwCount"></p>
+ <div id="quiz2" style="margin-top:10px"></div>
+ ${hints("tonight＝今晚","next + 時間＝下一個","the day after tomorrow＝後天，試著造句")}
+</section>
+
+<!-- Stage 3 -->
+<section class="stage">
+ <h2>🗓️ Stage 3 · 行事曆路線 <span class="p">Calendar Route</span></h2>
+ <p class="sub">救援計畫要照時間順序！依序點選：今晚 → 明天 → 這週末 → 下週</p>
+ <div class="route" id="route"></div>
+ <p class="feedback" id="fbRoute"></p>
+ <div class="sentence say" id="routeSentence" data-say="">點亮整條路線，這裡會組出救援計畫句 🔊</div>
+ ${hints("先找 tonight","注意 this weekend 在 tomorrow 之後","用 first / then / finally 口頭報告路線")}
+</section>
+
+<!-- Stage 4 -->
+<section class="stage">
+ <h2>🔐 Stage 4 · 計畫密碼 <span class="p">Plan Code</span></h2>
+ <p class="sub">看 Mia 的行事曆，點出正確的時間格解開密碼</p>
+ <div class="cal" id="calGrid"></div>
+ <p class="big" id="codeQ" style="margin-top:18px"></p>
+ <p class="feedback" id="fbCode"></p>
+ ${hints("對照 Stage 2 的時間詞","先讀問題裡的時間詞","用完整句回答：She is going to...")}
+</section>
+
+<!-- Stage 5 -->
+<section class="stage">
+ <h2>🎒 Stage 5 · 活動字彙 <span class="p">Weekend Activities</span></h2>
+ <p class="sub">點活動卡翻開例句，全部點開有獎勵</p>
+ <div class="grid act-grid" id="actGrid"></div>
+ <p class="feedback" id="actCount"></p>
+ ${hints("看 emoji 猜意思","注意例句的 be going to","換成 will 再唸一次，意思有什麼不同？")}
+</section>
+
+<!-- Stage 6 -->
+<section class="stage">
+ <h2>🤸 Stage 6 · 肢體猜猜看 <span class="p">Charades Arena</span></h2>
+ <p class="sub">看動作提示猜活動，連對累積 Streak！（也可以請同學比手畫腳）</p>
+ <p class="streak" id="streak">🔥 Streak 連勝：0</p>
+ <p class="emoji-big" id="charEmoji"></p>
+ <p class="big say" id="charQ" data-say="What is Mia going to do?">🔊 What is Mia going to do?</p>
+ <div class="row" id="charOpts" style="margin-top:12px"></div>
+ <p class="feedback" id="fbChar"></p>
+ ${hints("從三個選項選一個","注意 go + V-ing","猜對後用 She is going to... 說完整句")}
+</section>
+
+<!-- Stage 7 -->
+<section class="stage">
+ <h2>🧩 Stage 7 · 計畫達人 <span class="p">Plan Master</span></h2>
+ <p class="sub">自由組合積木，生成你的未來計畫句，點句子朗讀</p>
+ <div id="builder"></div>
+ <div class="sentence say" id="planSentence">選好積木，這裡會出現你的計畫句 🔊</div>
+ <p class="row"><button class="btn green" id="planQ">❓ 變成問句 Ask</button>
+ <button class="btn yellow" id="planSave">💾 存下這個計畫 +30 XP</button></p>
+ <p class="feedback" id="fbPlan"></p>
+ ${hints("先選 I + am going to","主詞換 he/she 時 be 動詞要變","加上 because 說明理由")}
+</section>
+
+<!-- Stage 8 -->
+<section class="stage">
+ <h2>⚖️ Stage 8 · <span class="p">will or going to?</span></h2>
+ <p class="sub"><b>be going to</b>＝早就計畫好；<b>will</b>＝臨時決定、承諾、主動幫忙。判斷情境選對的！</p>
+ <div id="quiz8"></div>
+ ${hints("有計畫用 going to","「我來幫你！」用 will","用英文解釋每一題為什麼")}
+</section>
+
+<!-- Stage 9 -->
+<section class="stage">
+ <h2>🏁 Stage 9 · 任務結算 <span class="p">Exit Ticket</span></h2>
+ <p class="sub">三題全對，蓋章完成救援！</p>
+ <div id="quiz9"></div>
+ <div class="cert" id="cert">
+  <p style="font-size:56px">👗🏆🎉</p>
+  <p class="big">FUTURE PLANS MASTER</p>
+  <p class="sub">你成功救了 Mia 的時裝秀！<br><span class="say" data-say="Mia is going to have a great fashion show this Saturday. Thank you!">🔊 "Mia is going to have a great fashion show this Saturday. Thank you!"</span></p>
+  <p><span class="stamp">MISSION COMPLETE ✓</span></p>
+  <p class="big" id="finalScore"></p>
+  <p class="sub">下回預告 Mission 05 · Money &amp; Time：cost / spend / pay / take 大混戰！</p>
+  <p class="row"><button class="btn red" id="replayBtn">🔁 再玩一次</button></p>
+ </div>
+ ${hints("回想 Stage 2 時間詞","won't = will not","寫下自己未來一週 3 個計畫")}
+</section>`;
+
+/* ---- navigation ---- */
+function renderPills(){$("#pills").innerHTML=stages.map((s,i)=>
+ `<button class="pill ${i===cur?"on":""} ${done.has(i)?"done":""}" data-i="${i}">${done.has(i)?"✓ ":""}${s.name}</button>`).join("");
+ $$("#pills .pill").forEach(p=>p.onclick=()=>go(+p.dataset.i));}
+function go(i){cur=Math.max(0,Math.min(stages.length-1,i));
+ $$(".stage").forEach((s,j)=>s.classList.toggle("active",j===cur));
+ $("#progress").style.width=((cur+1)/stages.length*100)+"%";
+ $("#pageInfo").textContent=`Stage ${cur} / ${stages.length-1} · ${stages[cur].name}`;
+ $("#prevBtn").disabled=cur===0;$("#nextBtn").disabled=cur===stages.length-1;renderPills();}
+$("#prevBtn").onclick=()=>go(cur-1);$("#nextBtn").onclick=()=>go(cur+1);
+document.addEventListener("keydown",e=>{if(e.key==="ArrowRight")go(cur+1);if(e.key==="ArrowLeft")go(cur-1);});
+$("#startBtn").onclick=()=>{markDone(0);addXP(10);go(1);};
+$("#overviewBtn").onclick=()=>{$("#overview").classList.add("show");};
+$("#ovClose").onclick=()=>$("#overview").classList.remove("show");
+$("#ovList").innerHTML=stages.map((s,i)=>`<button class="ov" data-i="${i}">${s.name}</button>`).join("");
+$$("#ovList .ov").forEach(b=>b.onclick=()=>{$("#overview").classList.remove("show");go(+b.dataset.i);});
+const rates=[1,0.8,1.2];let ri=0;
+$("#rateBtn").onclick=()=>{ri=(ri+1)%3;rate=rates[ri];$("#rateBtn").textContent=`🔊 語速 ${rate.toFixed(1)}x`;};
+$("#soundBtn").onclick=()=>{sound=!sound;$("#soundBtn").textContent=sound?"🎵 音效：開":"🔇 音效：關";};
+$("#fsBtn").onclick=()=>{try{if(document.fullscreenElement)document.exitFullscreen();
+ else document.documentElement.requestFullscreen();}catch(e){}};
+document.addEventListener("click",e=>{const t=e.target.closest("[data-say]");
+ if(t&&t.dataset.say)say(t.dataset.say);});
+
+/* ---- Stage 1 alert quiz ---- */
+const q1=[{q:"When is Mia going to have the fashion show?",opts:["This Saturday","Tonight","Next month"],ans:"This Saturday",
+  why:"訊息說 this Saturday，這星期六！",tip:"找訊息裡的時間詞。"},
+ {q:"What does Mia need for the show?",opts:["A smaller dress and shoes","A new hat","A pair of gloves"],ans:"A smaller dress and shoes",
+  why:"洋裝太大件、還沒有鞋子。",tip:"too big 和 don't have any shoes。"}];
+$("#quiz1").innerHTML=quizHTML("quiz1",q1);
+bindQuiz("quiz1",q1,()=>{addXP(50);addBadge();markDone(1);});
+
+/* ---- Stage 2 keyword detective ---- */
+const KW=[["🌙","tonight","今晚","I am going to practice tonight."],
+ ["🌅","tomorrow","明天","We will buy shoes tomorrow."],
+ ["🎉","this weekend","這週末","The show is this weekend."],
+ ["📅","next week","下週","She will rest next week."],
+ ["⏰","soon","很快、不久","The show will start soon."],
+ ["🌤️","the day after tomorrow","後天","He is going to visit us the day after tomorrow."]];
+const openedKW=new Set();
+$("#kwGrid").innerHTML=KW.map((k,i)=>`<button class="brick c${i%4+1}" data-i="${i}">
+ <div class="emo">${k[0]}</div><div class="w">${k[1]}</div><div class="zh">點我看中文 🔍</div>
+ <div class="ex say" data-say="${k[3]}">🔊 ${k[3]}</div></button>`).join("");
+$$("#kwGrid .brick").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;
+ b.classList.add("open");b.querySelector(".zh").textContent=KW[i][2];say(KW[i][1]);
+ if(!openedKW.has(i)){openedKW.add(i);addXP(10);}
+ $("#kwCount").textContent=`🔍 已偵查 ${openedKW.size} / ${KW.length} 個時間詞`;
+ if(openedKW.size===KW.length)markDone(2);});
+const q2=[{q:"The show is ___ Saturday.（這星期六）",opts:["this","next","last"],ans:"this",
+  why:"this Saturday＝這星期六。",tip:"「這」用 this。",say:"The show is this Saturday."},
+ {q:"We will practice ___.（明天）",opts:["yesterday","tomorrow","last night"],ans:"tomorrow",
+  why:"will 是未來，要配 tomorrow。",tip:"yesterday 是過去。",say:"We will practice tomorrow."}];
+$("#quiz2").innerHTML=quizHTML("quiz2",q2);
+bindQuiz("quiz2",q2,()=>addBadge());
+
+/* ---- Stage 3 calendar route ---- */
+const ROUTE=[["🌙 tonight","今晚：練習走秀","Tonight, Mia is going to practice."],
+ ["🌅 tomorrow","明天：買鞋子","Tomorrow, we will buy new shoes."],
+ ["🎉 this weekend","這週末：時裝秀","This weekend, Mia is going to have the fashion show."],
+ ["📅 next week","下週：慶功休息","Next week, she will rest and celebrate."]];
+let routeStep=0;const routeEl=$("#route");
+routeEl.innerHTML=ROUTE.map((r,i)=>`${i?'<span class="arrow">➡</span>':""}
+ <button class="stop" data-i="${i}">${r[0]}<small>${r[1]}</small></button>`).join("");
+$$("#route .stop").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;
+ if(i===routeStep){b.classList.add("lit");say(ROUTE[i][2]);addXP(20);routeStep++;
+  $("#fbRoute").textContent=`✅ 路線進度 ${routeStep} / ${ROUTE.length}`;
+  if(routeStep===ROUTE.length){const s=ROUTE.map(r=>r[2]).join(" ");
+   const el=$("#routeSentence");el.textContent="🔊 "+s;el.dataset.say=s;
+   $("#fbRoute").textContent="🎉 路線完成！點句子聽完整救援計畫。";addBadge();markDone(3);}}
+ else{beep(200,.15);$("#fbRoute").textContent="❌ 順序不對，先想想哪個時間先到。";}});
+
+/* ---- Stage 4 plan code ---- */
+const CAL=[["🌙 Tonight","practice at home"],["🌅 Tomorrow","buy shoes"],
+ ["🎉 This Saturday","FASHION SHOW"],["📅 Next week","rest"],
+ ["⏰ Soon","call the designer"],["🌤️ The day after tomorrow","try on the dress"]];
+const CODEQ=[["Mia 什麼時候要試穿洋裝？點出行事曆格子！",5],
+ ["時裝秀是哪一天？點出來！",2],["Mia 什麼時候買鞋子？點出來！",1]];
+let codeStep=0;
+$("#calGrid").innerHTML=CAL.map((c,i)=>`<button class="day" data-i="${i}">
+ <div class="d">${c[0]}</div><div class="a">${c[1]}</div></button>`).join("");
+function showCodeQ(){$("#codeQ").textContent=codeStep<CODEQ.length?
+ `🔐 密碼 ${codeStep+1}/3：${CODEQ[codeStep][0]}`:"🔐 密碼全解開，救援計畫啟動！";}
+showCodeQ();
+$$("#calGrid .day").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;
+ say(`${CAL[i][0].replace(/^\S+\s/,"")}, Mia is going to ${CAL[i][1].toLowerCase()}.`);
+ if(codeStep<CODEQ.length&&i===CODEQ[codeStep][1]){b.classList.add("right");addXP(30);codeStep++;
+  $("#fbCode").textContent=`✅ 密碼進度 ${codeStep} / 3`;showCodeQ();
+  if(codeStep===CODEQ.length){addBadge();markDone(4);}}
+ else if(codeStep<CODEQ.length){b.classList.add("wrong");beep(200,.15);
+  setTimeout(()=>b.classList.remove("wrong"),600);
+  $("#fbCode").textContent="❌ 不是這一格，再對照時間詞。";}});
+
+/* ---- Stage 5 activity cards ---- */
+const ACT=[["🛍️","go shopping","去購物","Mia is going to go shopping tomorrow."],
+ ["👗","try on clothes","試穿衣服","She is going to try on the red dress."],
+ ["🎬","watch a movie","看電影","We will watch a movie this weekend."],
+ ["🏊","go swimming","去游泳","He is going to go swimming soon."],
+ ["📚","study English","讀英文","I will study English tonight."],
+ ["🎂","have a party","辦派對","They are going to have a party next week."],
+ ["🚴","ride a bike","騎腳踏車","Tom will ride a bike tomorrow."],
+ ["🍳","cook dinner","煮晚餐","Mom is going to cook dinner tonight."]];
+const openedAct=new Set();
+$("#actGrid").innerHTML=ACT.map((a,i)=>`<button class="brick c${i%4+1}" data-i="${i}">
+ <div class="emo">${a[0]}</div><div class="w">${a[1]}</div><div class="zh">${a[2]}</div>
+ <div class="ex say" data-say="${a[3]}">🔊 ${a[3]}</div></button>`).join("");
+$$("#actGrid .brick").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;
+ b.classList.add("open");say(ACT[i][3]);
+ if(!openedAct.has(i)){openedAct.add(i);addXP(10);}
+ $("#actCount").textContent=`🎒 已翻開 ${openedAct.size} / ${ACT.length} 張活動卡`;
+ if(openedAct.size===ACT.length)markDone(5);});
+
+/* ---- Stage 6 charades ---- */
+const CHAR=[["🏊‍♀️💦","go swimming"],["🚴💨","ride a bike"],["🍳🥚","cook dinner"],
+ ["📚✏️","study English"],["🎬🍿","watch a movie"],["🛍️👠","go shopping"]];
+let charStep=0,streak=0,bestStreak=0;
+function showChar(){if(charStep>=CHAR.length){
+  $("#charEmoji").textContent="🏆";$("#charQ").textContent="🎉 全部猜完！最高連勝 "+bestStreak;
+  $("#charOpts").innerHTML="";$("#fbChar").textContent="";addBadge();markDone(6);return;}
+ const ans=CHAR[charStep][1];
+ const pool=ACT.map(a=>a[1]).filter(x=>x!==ans);
+ const opts=[ans,pool[charStep%pool.length],pool[(charStep+3)%pool.length]]
+  .sort((a,b)=>(a.length*7+charStep)%3-(b.length*7)%3);
+ $("#charEmoji").textContent=CHAR[charStep][0];
+ $("#charQ").textContent=`🔊 What is Mia going to do?（第 ${charStep+1}/${CHAR.length} 題）`;
+ $("#charOpts").innerHTML=opts.map(o=>`<button class="opt" data-a="${o}">${o}</button>`).join("");
+ $$("#charOpts .opt").forEach(b=>b.onclick=()=>{
+  if(b.dataset.a===ans){b.classList.add("right");streak++;bestStreak=Math.max(bestStreak,streak);
+   addXP(20+streak*5);say(`She is going to ${ans}.`);
+   $("#fbChar").textContent=`✅ She is going to ${ans}.`;
+   $("#streak").textContent=`🔥 Streak 連勝：${streak}`;
+   $$("#charOpts .opt").forEach(x=>x.disabled=true);
+   charStep++;setTimeout(showChar,1100);}
+  else{b.classList.add("wrong");beep(200,.15);streak=0;
+   $("#streak").textContent="🔥 Streak 連勝：0";
+   $("#fbChar").textContent="❌ 再猜一次，連勝重新計算！";}});}
+showChar();
+
+/* ---- Stage 7 plan builder ---- */
+const WHO=[["I","am"],["You","are"],["He","is"],["She","is"],["We","are"],["They","are"]];
+const FORM=["be going to","will","won't"];
+const WHAT=ACT.map(a=>a[1]);
+const WHEN=["tonight","tomorrow","this weekend","next week","soon"];
+let sel={who:0,form:0,what:0,when:1},askMode=false,savedPlans=0;
+function chipRow(label,key,items){return `<div class="chiprow"><span class="lbl">${label}</span>${
+ items.map((t,i)=>`<button class="chip" data-k="${key}" data-i="${i}">${t}</button>`).join("")}</div>`;}
+$("#builder").innerHTML=
+ chipRow("主詞","who",WHO.map(w=>w[0]))+
+ chipRow("未來式","form",FORM)+
+ chipRow("活動","what",WHAT)+
+ chipRow("時間","when",WHEN);
+function planSentence(){const[who,be]=WHO[sel.who],what=WHAT[sel.what],when=WHEN[sel.when];
+ if(askMode){return sel.form===0?`Is ${who==="I"?"I":who.toLowerCase()} going to ${what} ${when}?`
+   .replace(/^Is I/,"Am I").replace(/^Is you/,"Are you").replace(/^Is we/,"Are we").replace(/^Is they/,"Are they")
+   :`Will ${who.toLowerCase()} ${what} ${when}?`;}
+ if(sel.form===0)return `${who} ${be} going to ${what} ${when}.`;
+ if(sel.form===1)return `${who} will ${what} ${when}.`;
+ return `${who} won't ${what} ${when}.`;}
+function renderPlan(){$$("#builder .chip").forEach(c=>
+  c.classList.toggle("sel",sel[c.dataset.k]===+c.dataset.i));
+ const s=planSentence(),el=$("#planSentence");
+ el.textContent="🔊 "+s;el.dataset.say=s;}
+$$("#builder .chip").forEach(c=>c.onclick=()=>{sel[c.dataset.k]=+c.dataset.i;renderPlan();say(planSentence());});
+$("#planQ").onclick=()=>{askMode=!askMode;
+ $("#planQ").textContent=askMode?"💬 變回直述句 Statement":"❓ 變成問句 Ask";renderPlan();say(planSentence());};
+$("#planSave").onclick=()=>{savedPlans++;addXP(30);say(planSentence());
+ $("#fbPlan").textContent=`💾 已存下 ${savedPlans} 個計畫：${planSentence()}`;
+ if(savedPlans>=3){addBadge();markDone(7);}};
+renderPlan();
+
+/* ---- Stage 8 will vs going to ---- */
+const q8=[{q:"（早就訂好票了）We ___ watch a movie this Saturday.",opts:["are going to","will"],ans:"are going to",
+  why:"早就計畫好 → be going to。",tip:"訂好票＝已計畫。",say:"We are going to watch a movie this Saturday."},
+ {q:"（洋裝太重了！）Don't worry. I ___ help you carry it.",opts:["am going to","will"],ans:"will",
+  why:"臨時決定主動幫忙 → will。",tip:"「我來幫你」用 will。",say:"Don't worry. I will help you carry it."},
+ {q:"（看天氣預報）Look at the clouds! It ___ rain soon.",opts:["is going to","will"],ans:"is going to",
+  why:"有跡象的預測 → be going to。",tip:"烏雲＝跡象。",say:"Look at the clouds! It is going to rain soon."},
+ {q:"（承諾）I promise. I ___ practice every day.",opts:["am going to","will"],ans:"will",
+  why:"承諾 → will。",tip:"promise 後面常用 will。",say:"I promise. I will practice every day."}];
+$("#quiz8").innerHTML=quizHTML("quiz8",q8);
+bindQuiz("quiz8",q8,()=>markDone(8));
+
+/* ---- Stage 9 exit ticket ---- */
+const q9=[{q:"Mia ___ have a fashion show this Saturday.",opts:["is going to","are going to","am going to"],ans:"is going to",
+  why:"Mia 是 she → is going to。",tip:"主詞 she 配 is。",say:"Mia is going to have a fashion show this Saturday."},
+ {q:"___ you help me tonight? — Sure, I will.",opts:["Will","Are","Do"],ans:"Will",
+  why:"回答 I will，問句用 Will you...?",tip:"看回答找線索。",say:"Will you help me tonight?"},
+ {q:"They won't ___ shopping next week.",opts:["go","goes","going"],ans:"go",
+  why:"won't 後面接原形動詞 go。",tip:"will/won't + 原形。",say:"They won't go shopping next week."}];
+$("#quiz9").innerHTML=quizHTML("quiz9",q9);
+bindQuiz("quiz9",q9,()=>{addXP(100);addBadge();markDone(9);
+ $("#cert").classList.add("show");
+ $("#finalScore").textContent=`⭐ 總 XP：${xp}　🏅 徽章：${badges}/6`;
+ say("Mission complete! Mia is going to have a great fashion show!");});
+$("#replayBtn").onclick=()=>location.reload();
+go(0);
+</script>
+</body>
+</html>
