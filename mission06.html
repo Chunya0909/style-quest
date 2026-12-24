@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STYLE QUEST: MISSION 06 - The Ugly Truth</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Microsoft JhengHei","PingFang TC",sans-serif;background:#0d2b1f;color:#f5edd8;min-height:100vh}
+header{background:#081f16;border-bottom:4px solid #c9a227;padding:10px 16px;position:sticky;top:0;z-index:50}
+.hrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;max-width:1200px;margin:0 auto}
+h1{font-size:26px;color:#e8c95a;letter-spacing:1px}
+h1 small{display:block;font-size:14px;color:#b9d6c5;font-weight:normal}
+.tools{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.scoreboard{display:flex;gap:8px;flex-wrap:wrap}
+.group{background:#123a2a;border:2px solid #c9a227;border-radius:12px;padding:6px 10px;text-align:center;min-width:118px}
+.group .gname{font-size:13px;color:#b9d6c5}
+.group .gscore{font-size:30px;font-weight:bold;color:#e8c95a;line-height:1.1}
+.group button,.tbtn{background:#1d5c40;color:#fff;border:2px solid #c9a227;border-radius:8px;padding:3px 9px;font-size:15px;cursor:pointer;margin:2px}
+.group button:hover,.tbtn:hover{background:#2a7a55}
+.timer{background:#123a2a;border:2px solid #c9a227;border-radius:12px;padding:6px 12px;text-align:center}
+#timeDisp{font-size:32px;font-weight:bold;color:#fff;line-height:1.1;font-variant-numeric:tabular-nums}
+#timeDisp.done{color:#ff6b5e;animation:blink .5s 6}
+@keyframes blink{50%{opacity:.25}}
+nav.tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:14px 10px 4px;max-width:1200px;margin:0 auto}
+.tab{background:#123a2a;color:#f5edd8;border:3px solid #2a7a55;border-radius:14px;padding:10px 16px;font-size:18px;cursor:pointer;font-weight:bold}
+.tab.active{background:#c9a227;color:#081f16;border-color:#e8c95a}
+main{max-width:1200px;margin:0 auto;padding:16px}
+.panel{display:none;background:#103626;border:3px solid #c9a227;border-radius:20px;padding:24px;min-height:52vh}
+.panel.active{display:block}
+.panel h2{font-size:32px;color:#e8c95a;margin-bottom:6px}
+.sub{color:#b9d6c5;font-size:17px;margin-bottom:18px}
+.hint{background:#0a2418;border-left:6px solid #c9a227;border-radius:8px;padding:10px 14px;margin-top:20px;font-size:16px;color:#d8e8dc}
+.bigbtn{background:#c9a227;color:#081f16;border:none;border-radius:12px;padding:12px 24px;font-size:19px;font-weight:bold;cursor:pointer;margin:6px 4px}
+.bigbtn:hover{background:#e8c95a}
+.ghostbtn{background:transparent;color:#e8c95a;border:2px solid #c9a227;border-radius:12px;padding:10px 20px;font-size:17px;cursor:pointer;margin:6px 4px}
+.speak{cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.fcard{background:#f5edd8;color:#123a2a;border-radius:16px;padding:20px;min-height:170px;cursor:pointer;border:4px solid #c9a227;text-align:center}
+.fcard .emoji{font-size:44px}
+.fcard .word{font-size:32px;font-weight:bold;margin:6px 0}
+.fcard .back{display:none;font-size:18px;margin-top:8px;line-height:1.5}
+.fcard.flipped{background:#e8c95a}
+.fcard.flipped .back{display:block}
+.fcard .tap{color:#7a6a2a;font-size:14px}
+.passage{background:#f5edd8;color:#1c2b22;border-radius:16px;padding:22px;font-size:23px;line-height:1.75}
+.passage p{margin-bottom:12px}
+.passage .sent{cursor:pointer;border-radius:6px;padding:0 2px}
+.passage .sent:hover{background:#f0d98c}
+.passage b{color:#0d5c38}
+.qbox{background:#0a2418;border:2px solid #2a7a55;border-radius:14px;padding:16px;margin-top:16px}
+.qbox .q{font-size:21px;font-weight:bold;margin-bottom:10px}
+.opt{display:block;width:100%;text-align:left;background:#123a2a;color:#f5edd8;border:2px solid #2a7a55;border-radius:10px;padding:11px 16px;font-size:19px;cursor:pointer;margin:6px 0}
+.opt:hover{border-color:#e8c95a}
+.opt.correct{background:#1d7a4a;border-color:#7be2a8}
+.opt.wrong{background:#7a2a22;border-color:#ff8a7a}
+.ans{display:none;background:#e8c95a;color:#081f16;border-radius:10px;padding:10px 14px;font-size:18px;font-weight:bold;margin-top:10px}
+.ans.show{display:block}
+.grid20{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:8px}
+.cell{aspect-ratio:1.25;background:linear-gradient(160deg,#1d5c40,#0d2b1f);border:3px solid #c9a227;border-radius:16px;font-size:34px;font-weight:bold;color:#e8c95a;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.cell:hover{background:#2a7a55}
+.cell.used{background:#3a3a32;color:#8a8a7a;border-color:#5a5a4a;cursor:default;text-decoration:line-through}
+.cell.bombed{background:#7a2a22;color:#ffb0a5;border-color:#ff6b5e}
+.cell.lucky{background:#8a6d1a;color:#ffe9a8}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:100;align-items:center;justify-content:center;padding:16px}
+.modal.show{display:flex}
+.mbox{background:#f5edd8;color:#123a2a;border-radius:20px;border:5px solid #c9a227;max-width:720px;width:100%;padding:28px;text-align:center}
+.mbox .mtype{font-size:17px;color:#7a6a2a;font-weight:bold}
+.mbox .mq{font-size:28px;font-weight:bold;margin:14px 0;line-height:1.5}
+.mbox .mopt{display:block;width:100%;background:#fff;border:3px solid #2a7a55;border-radius:12px;padding:12px;font-size:21px;cursor:pointer;margin:8px 0;color:#123a2a}
+.mbox .mopt.correct{background:#bff0d2;border-color:#1d7a4a}
+.mbox .mopt.wrong{background:#ffd2cb;border-color:#c0392b}
+.mbox .mans{display:none;background:#0d2b1f;color:#e8c95a;border-radius:12px;padding:14px;font-size:21px;font-weight:bold;margin-top:14px}
+.mbox .mans.show{display:block}
+.clue{background:#f5edd8;color:#123a2a;border-radius:16px;padding:26px;text-align:center}
+.clue .csent{font-size:30px;font-weight:bold;line-height:1.5}
+.clue .cq{font-size:21px;margin-top:14px;color:#0d5c38;font-weight:bold}
+.frames{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.frame{background:#0a2418;border:2px solid #2a7a55;border-radius:14px;padding:16px}
+.frame .ft{font-size:22px;font-weight:bold;color:#e8c95a;margin-bottom:10px}
+.chip{display:inline-block;background:#1d5c40;color:#fff;border:2px solid #c9a227;border-radius:999px;padding:7px 14px;font-size:17px;cursor:pointer;margin:4px}
+.chip:hover{background:#2a7a55}
+#builtSentence{background:#f5edd8;color:#123a2a;border-radius:14px;padding:20px;font-size:28px;font-weight:bold;text-align:center;margin-top:18px;min-height:84px}
+.cert{background:#f5edd8;color:#123a2a;border:6px double #c9a227;border-radius:20px;padding:34px;text-align:center}
+.cert .ct{font-size:38px;font-weight:bold;color:#0d5c38}
+.cert .champ{font-size:44px;font-weight:bold;color:#8a6d1a;margin:12px 0}
+.review{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:18px}
+.rcard{background:#0a2418;border:2px solid #2a7a55;border-radius:14px;padding:16px;font-size:17px;line-height:1.6}
+.rcard b{color:#e8c95a;font-size:19px}
+footer{text-align:center;color:#7fa58f;padding:18px;font-size:15px}
+@media(max-width:700px){.grid20{grid-template-columns:repeat(4,1fr)}h1{font-size:20px}.panel h2{font-size:25px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hrow">
+    <h1>🔎 STYLE QUEST · MISSION 06<small>The Ugly Truth 快時尚真相調查 — 教師主持競賽版</small></h1>
+    <div class="tools">
+      <div class="scoreboard" id="scoreboard"></div>
+      <div class="timer">
+        <div id="timeDisp">00:30</div>
+        <div>
+          <button class="tbtn" onclick="setTimer(30)">30秒</button>
+          <button class="tbtn" onclick="setTimer(60)">60秒</button>
+          <button class="tbtn" onclick="setTimer(90)">90秒</button>
+        </div>
+        <div>
+          <button class="tbtn" id="timerToggle" onclick="toggleTimer()">▶ 開始</button>
+          <button class="tbtn" onclick="resetTimer()">↺ 重設</button>
+          <button class="tbtn" onclick="resetScores()">計分歸零</button>
+          <button class="tbtn" onclick="goFull()">⛶ 全螢幕</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs"></nav>
+
+<main>
+  <!-- 1 flashcards -->
+  <section class="panel" id="panel0">
+    <h2>🃏 ① 真相閃卡 Truth Flashcards</h2>
+    <p class="sub">單字 38–45：點卡翻面看中文與例句，點例句聽發音。搶答正確的小組，老師用上方計分板 +1！</p>
+    <button class="bigbtn" onclick="flipAll(true)">全部翻開</button>
+    <button class="ghostbtn" onclick="flipAll(false)">全部蓋回</button>
+    <div class="cards" id="flashCards" style="margin-top:16px"></div>
+    <div class="hint">分級提示：A1 看圖猜字、跟讀單字；A2 用例句造句替換衣物；B1–B2 解釋 cheap 和 low price 的差別。</div>
+  </section>
+
+  <!-- 2 reading -->
+  <section class="panel" id="panel1">
+    <h2>📰 ② 閱讀調查 Reading Investigation</h2>
+    <p class="sub">點任何一句聽朗讀。讀完找證據回答 3 題，老師控制顯示解答。</p>
+    <div class="passage" id="passage"></div>
+    <div id="readQs"></div>
+    <div class="hint">分級提示：A1 圈出 cheap / low / most；A2 找 What's more 後面的資訊；B1–B2 用一句話說出作者的建議。</div>
+  </section>
+
+  <!-- 3 grid -->
+  <section class="panel" id="panel2">
+    <h2>🏷️ ③ 20 宮格特賣陷阱 Sale Trap Grid</h2>
+    <p class="sub">各組輪流選格：答對 +10、幸運格 +20、炸彈格 −10！老師顯示解答後，用上方計分板加減分。</p>
+    <button class="ghostbtn" onclick="resetGrid()">🔀 重設並洗牌</button>
+    <span id="gridLeft" style="font-size:18px;color:#e8c95a"></span>
+    <div class="grid20" id="grid20"></div>
+    <div class="hint">主持說明：先讓小組討論 30 秒（可用計時器），再公布答案。造句格由老師判斷，合理就給分。</div>
+  </section>
+
+  <!-- 4 treasure -->
+  <section class="panel" id="panel3">
+    <h2>🗺️ ④ 尋寶找證據 Evidence Hunt</h2>
+    <p class="sub">線索句裡藏著關鍵字，搶答意思或答案！老師顯示解答後按下一題。</p>
+    <div class="clue">
+      <div style="font-size:16px;color:#7a6a2a;font-weight:bold" id="clueNo"></div>
+      <div class="csent speak" id="clueSent" title="點我朗讀"></div>
+      <div class="cq" id="clueQ"></div>
+      <div class="ans" id="clueAns"></div>
+    </div>
+    <div style="text-align:center;margin-top:16px">
+      <button class="bigbtn" onclick="showClueAns()">👁 顯示解答</button>
+      <button class="ghostbtn" onclick="nextClue()">下一題 ➜</button>
+    </div>
+    <div class="hint">分級提示：A1 回答中文意思即可；A2 用英文完整句回答；B1–B2 再補一個自己的例子。</div>
+  </section>
+
+  <!-- 5 frames -->
+  <section class="panel" id="panel4">
+    <h2>✊ ⑤ 行動句型鷹架 Action Frames</h2>
+    <p class="sub">點字彙庫拼出你的行動句，點句子聽朗讀，再大聲說給全班聽！說得好的小組 +1。</p>
+    <div class="frames" id="frames"></div>
+    <div id="builtSentence" class="speak" title="點我朗讀">👆 先點上面的字彙，拼出你的行動句！</div>
+    <div class="hint">分級提示：A1 照句型唸；A2 換掉一個字彙；B1–B2 用 What's more 再接第二句理由。</div>
+  </section>
+
+  <!-- 6 final -->
+  <section class="panel" id="panel5">
+    <h2>🏆 ⑥ 結算頒獎 Final Results</h2>
+    <p class="sub">依上方計分板判定冠軍組，頒發 Unit 6 Master 證書！</p>
+    <div class="cert">
+      <div style="font-size:52px">🏅</div>
+      <div class="ct">UNIT 6 MASTER</div>
+      <div class="champ" id="champName">—</div>
+      <div id="champScore" style="font-size:21px"></div>
+      <p style="font-size:19px;margin-top:12px">You finished Style Quest Mission 01–06!<br>Buy less, choose well, and think twice. 🛍️</p>
+    </div>
+    <div style="text-align:center;margin-top:16px">
+      <button class="bigbtn" onclick="judge()">🏆 判定冠軍</button>
+    </div>
+    <h3 style="color:#e8c95a;font-size:24px;margin-top:26px">📚 單元總回顧 Unit 6 Review</h3>
+    <div class="review">
+      <div class="rcard"><b>M01 購物價格</b><br>How much does it cost? It costs NT$… / on sale / expensive</div>
+      <div class="rcard"><b>M02 結帳</b><br>a pair of / two pairs of / The total is… / in cash, by card / change</div>
+      <div class="rcard"><b>M03 穿搭</b><br>衣物單字 / put on, take off / She is wearing…</div>
+      <div class="rcard"><b>M04 未來計畫</b><br>will / won't / be going to / tomorrow, next week</div>
+      <div class="rcard"><b>M05 金錢與時間</b><br>東西 cost、人 spend/pay、時間 take / How much? How long?</div>
+      <div class="rcard"><b>M06 快時尚真相</b><br>fast / low / cheap / what's more / most / hurt / come off / second-hand</div>
+    </div>
+    <div class="hint">出口檢核：每人寫 1 個減少快時尚衝擊的行動句（I will… / I am going to…）。習作對應：Unit 6 習作 p.27–32 相關題（教師確認範圍）。</div>
+  </section>
+</main>
+
+<div class="modal" id="cellModal">
+  <div class="mbox">
+    <div class="mtype" id="mType"></div>
+    <div class="mq speak" id="mQ" title="點我朗讀"></div>
+    <div id="mOpts"></div>
+    <div class="mans" id="mAns"></div>
+    <div style="margin-top:16px">
+      <button class="bigbtn" id="mShowBtn" onclick="showCellAns()">👁 顯示解答</button>
+      <button class="ghostbtn" style="color:#0d5c38;border-color:#0d5c38" onclick="closeCell()">關閉 ✕</button>
+    </div>
+  </div>
+</div>
+
+<footer>STYLE QUEST · MISSION 06 · The Ugly Truth — 課前請在教室電腦確認發音與全螢幕</footer>
+
+<script>
+"use strict";
+/* ---------- speech & sound (guarded) ---------- */
+let audioCtx=null;
+function beep(freq,dur){try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.frequency.value=freq||880;o.connect(g);g.connect(audioCtx.destination);g.gain.setValueAtTime(.15,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+(dur||.25));o.start();o.stop(audioCtx.currentTime+(dur||.25));}catch(e){}}
+function speak(text){try{if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text.replace(/[👕👟🎩🏷️💸💳⏰🔎🏆🛍️]/g,""));u.lang="en-US";u.rate=.92;speechSynthesis.speak(u);}catch(e){}}
+function goFull(){try{const el=document.documentElement;if(document.fullscreenElement){document.exitFullscreen();}else if(el.requestFullscreen){el.requestFullscreen();}}catch(e){}}
+
+/* ---------- scoreboard ---------- */
+const scores=[0,0,0,0];
+const sb=document.getElementById("scoreboard");
+scores.forEach((_,i)=>{
+  const g=document.createElement("div");g.className="group";
+  g.innerHTML='<div class="gname">Group '+(i+1)+'</div><div class="gscore" id="score'+i+'">0</div>'+
+    '<button onclick="addScore('+i+',10)">+10</button><button onclick="addScore('+i+',1)">+1</button><button onclick="addScore('+i+',-1)">−1</button>';
+  sb.appendChild(g);
+});
+function addScore(i,n){scores[i]+=n;document.getElementById("score"+i).textContent=scores[i];beep(n>=0?990:330,.15);}
+function resetScores(){scores.fill(0);scores.forEach((_,i)=>document.getElementById("score"+i).textContent="0");}
+
+/* ---------- timer ---------- */
+let timeLeft=30,timeTotal=30,timerId=null;
+const disp=document.getElementById("timeDisp"),tBtn=document.getElementById("timerToggle");
+function drawTime(){const m=String(Math.floor(timeLeft/60)).padStart(2,"0"),s=String(timeLeft%60).padStart(2,"0");disp.textContent=m+":"+s;}
+function setTimer(sec){stopTimer();timeTotal=sec;timeLeft=sec;disp.classList.remove("done");drawTime();}
+function stopTimer(){if(timerId){clearInterval(timerId);timerId=null;}tBtn.textContent="▶ 開始";}
+function toggleTimer(){
+  if(timerId){stopTimer();return;}
+  if(timeLeft<=0)timeLeft=timeTotal;
+  disp.classList.remove("done");tBtn.textContent="⏸ 暫停";
+  timerId=setInterval(()=>{timeLeft--;drawTime();
+    if(timeLeft<=0){stopTimer();disp.classList.add("done");beep(1320,.5);setTimeout(()=>beep(1320,.5),350);}
+  },1000);
+}
+function resetTimer(){stopTimer();timeLeft=timeTotal;disp.classList.remove("done");drawTime();}
+drawTime();
+
+/* ---------- tabs ---------- */
+const tabNames=["🃏 真相閃卡","📰 閱讀調查","🏷️ 20宮格","🗺️ 尋寶找證據","✊ 行動句型","🏆 結算頒獎"];
+const tabsEl=document.getElementById("tabs");
+tabNames.forEach((n,i)=>{
+  const b=document.createElement("button");b.className="tab"+(i===0?" active":"");b.textContent=n;
+  b.onclick=()=>showTab(i);tabsEl.appendChild(b);
+});
+document.getElementById("panel0").classList.add("active");
+function showTab(i){
+  document.querySelectorAll(".tab").forEach((t,j)=>t.classList.toggle("active",j===i));
+  document.querySelectorAll(".panel").forEach((p,j)=>p.classList.toggle("active",j===i));
+  if(i===5)judge();
+}
+
+/* ---------- 1 flashcards ---------- */
+const words=[
+ ["⚡","fast","快的；快速的","Fast fashion comes fast and costs little."],
+ ["📉","low","低的","The price is low, but the true cost is high."],
+ ["💲","cheap","便宜的","Cheap clothes may not last long."],
+ ["➕","what's more","而且；此外","What's more, it hurts the earth."],
+ ["👥","most","大部分的","Most students love cheap clothes."],
+ ["💔","hurt","傷害","Low prices can hurt workers."],
+ ["🧵","come off","脫落；掉下來","The button came off after two washes."],
+ ["♻️","second","第二的；second-hand 二手的","Try second-hand shops next time."]
+];
+const fc=document.getElementById("flashCards");
+words.forEach(w=>{
+  const c=document.createElement("div");c.className="fcard";
+  c.innerHTML='<div class="emoji">'+w[0]+'</div><div class="word">'+w[1]+'</div><div class="tap">👆 點我翻面</div>'+
+    '<div class="back"><b>'+w[2]+'</b><br><span class="speak" title="點我朗讀">🔊 '+w[3]+'</span></div>';
+  c.onclick=e=>{if(e.target.classList.contains("speak")){speak(w[3]);return;}
+    c.classList.toggle("flipped");if(c.classList.contains("flipped"))speak(w[1]);};
+  fc.appendChild(c);
+});
+function flipAll(open){document.querySelectorAll(".fcard").forEach(c=>c.classList.toggle("flipped",open));}
+
+/* ---------- 2 reading ---------- */
+const passageSentences=[
+ "Look at this T-shirt. It is only NT$199.",
+ "The price is <b>low</b>, and <b>most</b> students love <b>cheap</b> clothes.",
+ "But who made it, and how?",
+ "<b>Fast</b> fashion means new clothes come fast and cost little.",
+ "To keep prices low, some factories pay workers very little money.",
+ "<b>What's more</b>, most fast-fashion clothes are not strong.",
+ "A button may <b>come off</b> after two washes, so people throw them away soon.",
+ "This <b>hurts</b> the earth, too. Making clothes uses a lot of water.",
+ "We can help. Buy less, choose good clothes, and try <b>second-hand</b> shops.",
+ "Good clothes can stay with us for a long time.",
+ "A cheap price is nice, but the true cost is more than money.",
+ "Next time you shop, think twice before you buy."
+];
+document.getElementById("passage").innerHTML="<p>"+passageSentences.map(s=>'<span class="sent" title="點我朗讀">'+s+'</span>').join(" ")+"</p>";
+document.querySelectorAll(".sent").forEach(el=>el.onclick=()=>speak(el.textContent));
+const readQs=[
+ ["1. Why are fast-fashion clothes cheap? 為什麼快時尚衣服便宜？",
+  ["A. Some factories pay workers very little money.","B. The clothes are very strong.","C. Students make the clothes at school."],0,
+  "解答 A — 證據句：some factories pay workers very little money."],
+ ["2. What may happen after two washes? 洗兩次後可能發生什麼事？",
+  ["A. The T-shirt becomes bigger.","B. A button may come off.","C. The price goes up."],1,
+  "解答 B — 證據句：A button may come off after two washes."],
+ ["3. What can we do to help? 我們可以怎麼做？",
+  ["A. Buy more cheap clothes every week.","B. Throw clothes away soon.","C. Buy less and try second-hand shops."],2,
+  "解答 C — 證據句：Buy less, choose good clothes, and try second-hand shops."]
+];
+const rq=document.getElementById("readQs");
+readQs.forEach((q,qi)=>{
+  const box=document.createElement("div");box.className="qbox";
+  box.innerHTML='<div class="q speak" title="點我朗讀">🔊 '+q[0]+'</div>';
+  q[1].forEach((o,oi)=>{
+    const b=document.createElement("button");b.className="opt";b.textContent=o;
+    b.onclick=()=>{box.querySelectorAll(".opt").forEach(x=>x.classList.remove("correct","wrong"));
+      b.classList.add(oi===q[2]?"correct":"wrong");speak(o.replace(/^[A-C]\.\s*/,""));beep(oi===q[2]?1180:300,.2);};
+    box.appendChild(b);
+  });
+  const ans=document.createElement("div");ans.className="ans";ans.textContent=q[3];box.appendChild(ans);
+  const show=document.createElement("button");show.className="ghostbtn";show.textContent="👁 顯示解答";
+  show.onclick=()=>ans.classList.toggle("show");box.appendChild(show);
+  rq.appendChild(box);
+});
+
+/* ---------- 3 grid ---------- */
+const bank=[
+ {t:"mcq",q:"The sweater ___ NT$600.",o:["costs","spends","pays"],a:0,note:"東西 + cost → costs"},
+ {t:"mcq",q:"I ___ NT$150 on lunch yesterday.",o:["cost","spent","took"],a:1,note:"人 + spend + 金額 + on"},
+ {t:"mcq",q:"She paid NT$900 ___ the shoes.",o:["on","to","for"],a:2,note:"pay + 金額 + for + 東西"},
+ {t:"mcq",q:"It ___ me ten minutes to try on the shoes.",o:["took","spent","cost"],a:0,note:"It takes/took + 人 + 時間"},
+ {t:"mcq",q:"Tomorrow I ___ visit my grandma.",o:["will","am","do"],a:0,note:"tomorrow → will + 原形"},
+ {t:"mcq",q:"Look at the dark clouds! It is ___ to rain.",o:["will","going","go"],a:1,note:"be going to：有跡象的未來"},
+ {t:"mcq",q:"I'll take two ___ of gloves.",o:["pair","pairs","pairing"],a:1,note:"two pairs of + 複數名詞"},
+ {t:"mcq",q:"How would you like to pay? — ___ cash, please.",o:["By","In","On"],a:1,note:"in cash / by card"},
+ {t:"mcq",q:"The button ___ off after two washes.",o:["came","come","comes yesterday"],a:0,note:"come off 的過去式 came off"},
+ {t:"mcq",q:"Cheap clothes hurt workers. ___, they hurt the earth.",o:["What's more","How much","On sale"],a:0,note:"What's more = 而且"},
+ {t:"mcq",q:"Most students love ___ prices.",o:["low","long","loud"],a:0,note:"low price 低價"},
+ {t:"mcq",q:"Second-hand clothes are ___.",o:["brand new","used clothes","very expensive"],a:1,note:"second-hand = 二手的"},
+ {t:"make",q:"造句挑戰：用 cheap 造一個句子！",note:"參考：This shirt is cheap, but it is not strong.（合理就 +10）"},
+ {t:"make",q:"造句挑戰：用 will 說一個明天的計畫！",note:"參考：I will buy less tomorrow.（合理就 +10）"},
+ {t:"make",q:"造句挑戰：用 spend … on … 造一個句子！",note:"參考：I spent NT$200 on a hat.（合理就 +10）"},
+ {t:"make",q:"造句挑戰：用 What's more 連接兩個想法！",note:"參考：It is cheap. What's more, it looks cool.（合理就 +10）"},
+ {t:"lucky",q:"🍀 幸運格！特賣撿到寶，直接 +20 分！",note:"+20 分，老師請在計分板按 +10 兩次（或 +1 二十次😄）"},
+ {t:"lucky",q:"♻️ 二手市集挖到寶，直接 +20 分！",note:"+20 分，老師請在計分板按 +10 兩次"},
+ {t:"bomb",q:"💣 炸彈格！鈕扣掉下來了，−10 分！",note:"−10 分，老師請在計分板按 −1 十次"},
+ {t:"bomb",q:"💣 炸彈格！買太多便宜衣服，−10 分！",note:"−10 分，老師請在計分板按 −1 十次"}
+];
+let gridOrder=[],gridUsed=[],curCell=-1;
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function resetGrid(){
+  gridOrder=shuffle(bank.map((_,i)=>i));gridUsed=new Array(20).fill(false);
+  const g=document.getElementById("grid20");g.innerHTML="";
+  gridOrder.forEach((bi,pos)=>{
+    const c=document.createElement("button");c.className="cell";c.textContent=pos+1;c.id="cell"+pos;
+    c.onclick=()=>openCell(pos);g.appendChild(c);
+  });
+  drawGridLeft();
+}
+function drawGridLeft(){document.getElementById("gridLeft").textContent="剩下 "+gridUsed.filter(u=>!u).length+" 格";}
+function openCell(pos){
+  if(gridUsed[pos])return;
+  curCell=pos;const item=bank[gridOrder[pos]];
+  const typeName={mcq:"❓ 選擇題 +10",make:"✏️ 造句挑戰 +10",lucky:"🍀 幸運格 +20",bomb:"💣 炸彈格 −10"}[item.t];
+  document.getElementById("mType").textContent="第 "+(pos+1)+" 格 · "+typeName;
+  const mq=document.getElementById("mQ");mq.textContent=item.q;mq.onclick=()=>speak(item.q);
+  const opts=document.getElementById("mOpts");opts.innerHTML="";
+  if(item.t==="mcq"){item.o.forEach((o,oi)=>{
+    const b=document.createElement("button");b.className="mopt";b.textContent="ABC"[oi]+". "+o;
+    b.onclick=()=>{opts.querySelectorAll(".mopt").forEach(x=>x.classList.remove("correct","wrong"));
+      b.classList.add(oi===item.a?"correct":"wrong");beep(oi===item.a?1180:300,.2);};
+    opts.appendChild(b);});}
+  const ans=document.getElementById("mAns");
+  ans.textContent=(item.t==="mcq"?"解答："+"ABC"[item.a]+". "+item.o[item.a]+"　":"")+item.note;
+  ans.classList.remove("show");
+  document.getElementById("cellModal").classList.add("show");
+  speak(item.q);
+}
+function showCellAns(){
+  document.getElementById("mAns").classList.add("show");
+  if(curCell<0||gridUsed[curCell])return;
+  gridUsed[curCell]=true;
+  const item=bank[gridOrder[curCell]],cell=document.getElementById("cell"+curCell);
+  cell.classList.add("used");
+  if(item.t==="bomb"){cell.classList.add("bombed");cell.textContent="💣";beep(180,.6);}
+  else if(item.t==="lucky"){cell.classList.add("lucky");cell.textContent="🍀";beep(1560,.4);}
+  else cell.textContent="✓";
+  drawGridLeft();
+}
+function closeCell(){document.getElementById("cellModal").classList.remove("show");}
+resetGrid();
+
+/* ---------- 4 treasure ---------- */
+const clues=[
+ ["The truth is behind the low price.","low 是什麼意思？","low = 低的（low price 低價）"],
+ ["The button came off after two washes.","come off 是什麼意思？","come off = 脫落、掉下來"],
+ ["Most students love cheap clothes.","most 是什麼意思？","most = 大部分的"],
+ ["What's more, fast fashion hurts the earth.","What's more 是什麼意思？","What's more = 而且、此外"],
+ ["Try second-hand shops next time.","second-hand 是什麼意思？","second-hand = 二手的"],
+ ["The price is low, but workers get very little money.","Who is hurt? 誰受到了傷害？","The workers. 工人受到了傷害。"]
+];
+let clueIdx=0;
+function drawClue(){
+  document.getElementById("clueNo").textContent="線索 "+(clueIdx+1)+" / "+clues.length;
+  const s=document.getElementById("clueSent");s.textContent="🔊 "+clues[clueIdx][0];
+  s.onclick=()=>speak(clues[clueIdx][0]);
+  document.getElementById("clueQ").textContent=clues[clueIdx][1];
+  const a=document.getElementById("clueAns");a.textContent=clues[clueIdx][2];a.classList.remove("show");
+}
+function showClueAns(){document.getElementById("clueAns").classList.add("show");beep(1180,.2);}
+function nextClue(){clueIdx=(clueIdx+1)%clues.length;drawClue();}
+drawClue();
+
+/* ---------- 5 frames ---------- */
+const frameData=[
+ ["I will ___ .",["buy less","choose good clothes","wear it longer","think twice"]],
+ ["I am going to ___ .",["try second-hand shops","save my money","check the price first","take care of my clothes"]],
+ ["What's more, ___ .",["it hurts the earth","good clothes last longer","second-hand clothes are cheap","workers need fair pay"]],
+ ["I don't need ___ .",["another cheap T-shirt","five new hats","fast fashion","a new bag every month"]]
+];
+const framesEl=document.getElementById("frames");
+frameData.forEach(f=>{
+  const d=document.createElement("div");d.className="frame";
+  d.innerHTML='<div class="ft speak" title="點我朗讀">🔊 '+f[0]+'</div>';
+  d.querySelector(".ft").onclick=()=>speak(f[0].replace("___",""));
+  f[1].forEach(w=>{
+    const c=document.createElement("button");c.className="chip";c.textContent=w;
+    c.onclick=()=>{const s=f[0].replace("___",w);
+      const bs=document.getElementById("builtSentence");bs.textContent="🔊 "+s;bs.onclick=()=>speak(s);speak(s);};
+    d.appendChild(c);
+  });
+  framesEl.appendChild(d);
+});
+
+/* ---------- 6 final ---------- */
+function judge(){
+  const max=Math.max.apply(null,scores);
+  const winners=scores.map((s,i)=>s===max?i:-1).filter(i=>i>=0);
+  document.getElementById("champName").textContent=
+    winners.map(i=>"Group "+(i+1)).join(" & ")+(winners.length>1?"（並列冠軍！）":" 🏆");
+  document.getElementById("champScore").textContent=
+    "冠軍分數 "+max+" 分　｜　"+scores.map((s,i)=>"Group "+(i+1)+": "+s).join("　");
+}
+judge();
+</script>
+</body>
+</html>
