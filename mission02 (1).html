@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STYLE QUEST: MISSION 02 - At the Checkout</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#0b1030;--navy2:#141b4d;--card:#1a2160;--cyan:#22d3ee;--yellow:#facc15;--orange:#fb923c;--red:#f87171;--purple:#a78bfa;--green:#4ade80;--ink:#f8fafc;--muted:#c7d2fe}
+html,body{height:100%}
+body{background:radial-gradient(1200px 700px at 50% -10%,#26308a 0%,var(--navy) 55%);color:var(--ink);font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;display:flex;flex-direction:column;min-height:100vh;overflow-x:hidden}
+.pixel{font-family:"Courier New",ui-monospace,monospace;font-weight:900;letter-spacing:.04em;text-shadow:3px 3px 0 #0008}
+header,footer{background:#080c26ee;padding:8px 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;z-index:5}
+header{border-bottom:3px solid #2b3590}footer{border-top:3px solid #2b3590;justify-content:space-between}
+.quest-tag{background:var(--yellow);color:#1a1400;font-weight:900;padding:4px 10px;border-radius:6px;box-shadow:0 3px 0 #92600a;font-family:"Courier New",monospace}
+.stat{font-family:"Courier New",monospace;font-weight:900;font-size:16px;background:#0f1544;border:2px solid #39439e;border-radius:8px;padding:4px 10px}
+.stat b{color:var(--yellow)}
+select{background:var(--navy2);color:var(--ink);border:2px solid var(--cyan);border-radius:8px;padding:6px 8px;font-size:15px;max-width:44vw}
+.page-num{font-family:"Courier New",monospace;font-weight:900;font-size:18px;color:var(--yellow)}
+.progress-wrap{flex:1;min-width:80px;height:16px;background:#0f1544;border:2px solid #39439e;border-radius:99px;overflow:hidden}
+#progress{height:100%;width:9%;background:linear-gradient(90deg,var(--green),var(--yellow));transition:width .35s}
+.toggle{border:none;cursor:pointer;font-weight:900;padding:7px 12px;border-radius:99px;font-size:15px;color:#14002b;box-shadow:0 3px 0 #0006}
+#soundBtn{background:var(--purple)}#voiceBtn{background:var(--green)}#fsBtn{background:var(--cyan)}
+.toggle.off{filter:grayscale(.85);opacity:.6}
+.nav-btn{border:none;cursor:pointer;font-weight:900;font-size:18px;padding:10px 22px;border-radius:12px;background:#2b3590;color:var(--ink);box-shadow:0 4px 0 #121a55}
+.nav-btn.next{background:linear-gradient(180deg,#fde047,#f59e0b);color:#241a00;box-shadow:0 4px 0 #92600a}
+.nav-btn:disabled{opacity:.35;cursor:not-allowed}
+.dots{display:flex;gap:6px}.dot{width:13px;height:13px;border-radius:50%;border:2px solid var(--cyan);background:transparent;cursor:pointer;padding:0}
+.dot.on{background:var(--yellow);border-color:var(--yellow)}
+main{flex:1;display:flex;align-items:center;justify-content:center;padding:14px}
+.stage{width:min(1280px,100%);aspect-ratio:16/9;max-height:calc(100vh - 155px);min-height:540px;position:relative}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:clamp(14px,2.6vw,36px);border-radius:26px;overflow:auto;background:linear-gradient(160deg,#1e2a7a,#131a52 60%,#0e1442);border:4px solid #39439e;box-shadow:0 18px 50px #000a}
+.slide.active{display:flex;animation:pop .3s ease}
+@keyframes pop{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:scale(1)}}
+h1{font-size:clamp(42px,7vw,86px);line-height:1.05;color:var(--cyan)}h1 .y{color:var(--yellow)}
+h2{font-size:clamp(27px,4.2vw,50px);color:var(--yellow);margin-bottom:8px}h2 .zone{color:var(--cyan)}
+.sub{font-size:clamp(16px,2.1vw,25px);color:var(--muted);margin-bottom:14px;line-height:1.5}
+.big{font-size:clamp(20px,2.8vw,34px);line-height:1.55}
+.start-btn{margin-top:20px;padding:20px 54px;border-radius:99px;border:5px solid #fff3;cursor:pointer;color:#2a1500;font-weight:900;font-size:clamp(24px,3.4vw,40px);background:linear-gradient(180deg,#fdba74,#f97316);box-shadow:0 8px 0 #9a3412;font-family:"Courier New",monospace}
+.btn{border:none;cursor:pointer;font-weight:900;font-size:clamp(16px,2vw,22px);padding:11px 22px;border-radius:14px;background:#2b3590;color:var(--ink);border:3px solid var(--cyan);box-shadow:0 4px 0 #0a0f38}
+.btn.sel{background:var(--yellow);color:#241a00;border-color:var(--yellow)}
+.btn:active{transform:translateY(3px);box-shadow:none}
+.row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;align-items:center}
+.panel{background:#0d1446cc;border:3px solid #39439e;border-radius:18px;padding:18px 22px;max-width:1020px;width:100%}
+.say{cursor:pointer}.say:hover{filter:brightness(1.25)}
+.dialogue{text-align:left;font-size:clamp(18px,2.4vw,29px);line-height:1.75}
+.dialogue .who{color:var(--cyan);font-weight:900}.dialogue .zh{color:var(--muted);font-size:.72em}
+.hints{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.hint{font-size:15px;background:#ffffff14;border:2px dashed #64748b;border-radius:10px;padding:6px 12px;color:var(--muted)}
+.hint b{color:var(--green)}
+.quiz{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%;max-width:1040px}
+.qcard{background:#0d1446cc;border:3px solid #39439e;border-radius:16px;padding:16px;text-align:left}
+.qcard .q{font-size:clamp(18px,2.3vw,27px);font-weight:800;margin-bottom:12px;line-height:1.45}
+.opt{display:inline-block;margin:4px;border:3px solid var(--purple);background:#241a5e;color:var(--ink);font-weight:900;font-size:clamp(17px,2.1vw,24px);padding:8px 18px;border-radius:12px;cursor:pointer}
+.opt.right{background:var(--green);color:#052e12;border-color:var(--green)}
+.opt.wrong{background:var(--red);color:#3b0a0a;border-color:var(--red);animation:shake .3s}
+.opt:disabled{cursor:default;opacity:.95}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.feedback{min-height:30px;font-weight:900;color:var(--green);font-size:clamp(16px,2vw,22px);margin-top:10px}
+.clue{display:none;background:#0d1446;border:3px solid var(--purple);border-radius:16px;padding:16px 22px;margin:8px auto;max-width:900px;width:100%;font-size:clamp(19px,2.5vw,30px);line-height:1.6}
+.clue.show{display:block;animation:pop .35s}
+.rule{display:none;background:linear-gradient(180deg,#fef9c3,#fde68a);color:#422006;border-radius:16px;padding:16px 24px;font-size:clamp(20px,2.8vw,34px);font-weight:900;max-width:940px}
+.rule.show{display:block;animation:pop .4s}
+.gen-out{background:#052e16;border:3px solid var(--green);border-radius:16px;padding:18px 26px;font-size:clamp(24px,3.6vw,44px);font-weight:900;color:#bbf7d0;cursor:pointer;max-width:1000px;width:100%}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:12px 60px;width:100%;max-width:900px}
+.mbtn{border:3px solid var(--cyan);background:#0d1446;color:var(--ink);font-weight:900;font-size:clamp(18px,2.4vw,28px);padding:14px;border-radius:14px;cursor:pointer}
+.mbtn.pick{border-color:var(--yellow);background:#3b2f05}
+.mbtn.done{border-color:var(--green);background:#052e16;color:#bbf7d0;cursor:default}
+.flip-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;width:100%;max-width:1080px}
+.flip{height:150px;perspective:700px;cursor:pointer;background:none;border:none}
+.flip-in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flip.open .flip-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px;border:3px solid var(--orange);background:linear-gradient(160deg,#3b1d5e,#1a2160)}
+.face.back{transform:rotateY(180deg);border-color:var(--green);background:#052e16}
+.face .w{font-size:clamp(20px,2.6vw,32px);font-weight:900;color:var(--yellow)}
+.face .s{font-size:clamp(15px,1.8vw,20px);color:var(--muted);line-height:1.4}
+.bug-sentence{font-size:clamp(21px,3vw,36px);font-weight:800;margin:14px 0;line-height:1.6}
+.bug-word{cursor:pointer;border-bottom:4px dotted var(--orange);padding:0 4px;border-radius:6px}
+.bug-word.fixed{background:var(--green);color:#052e12;border-bottom:none}
+.bug-word.nope{background:var(--red);color:#3b0a0a}
+.builder-slots{min-height:64px;border:3px dashed #64748b;border-radius:16px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center;padding:10px;width:100%;max-width:980px;background:#0004}
+.chip{border:3px solid var(--cyan);background:#123;cursor:pointer;color:var(--ink);font-weight:900;font-size:clamp(18px,2.4vw,28px);padding:9px 18px;border-radius:12px}
+.chip.used{opacity:.25;pointer-events:none}
+.chip.in-slot{border-color:var(--yellow);background:#3b2f05}
+.locks{display:flex;gap:26px;font-size:clamp(44px,6vw,76px);margin:8px 0}
+.lock{filter:grayscale(1);opacity:.55;transition:.3s}.lock.open{filter:none;opacity:1;transform:scale(1.15)}
+.chest{font-size:clamp(70px,10vw,130px);line-height:1}
+.coins{font-size:30px;letter-spacing:8px;min-height:40px}
+@media(max-width:760px){.quiz,.match{grid-template-columns:1fr}.flip-grid{grid-template-columns:repeat(2,1fr)}.stage{min-height:600px}}
+</style>
+</head>
+<body>
+<header>
+  <span class="quest-tag">QUEST 02</span>
+  <span class="stat">❤️ HP <b>100</b></span>
+  <span class="stat">⭐ LV.<b>2</b></span>
+  <span class="stat">✨ XP <b id="xp">0</b></span>
+  <select id="jump" aria-label="跳頁選單"></select>
+  <span class="page-num" id="pageNum">1 / 11</span>
+  <div class="progress-wrap"><div id="progress"></div></div>
+  <button class="toggle" id="soundBtn">🔊 音效：開</button>
+  <button class="toggle" id="voiceBtn">🗣️ 發音：開</button>
+  <button class="toggle" id="fsBtn">⛶ 全螢幕</button>
+</header>
+
+<main><div class="stage" id="stage">
+
+<!-- 1 Cover -->
+<section class="slide" data-title="Cover 封面">
+  <div style="font-size:44px">🧤 🧾 💳 🪙 🕵️</div>
+  <h1 class="pixel">STYLE <span class="y">QUEST</span></h1>
+  <div class="pixel" style="font-size:clamp(24px,3.6vw,44px);color:var(--orange)">MISSION 02 · At the Checkout</div>
+  <p class="sub">結帳偵探任務 — How would you like to pay?<br>單字 11–20：pair · total · pay · thousand · tomorrow · high · save · would like · change · take</p>
+  <button class="start-btn" id="startBtn">PRESS START</button>
+  <div class="hints"><span class="hint"><b>A1</b> 跟讀標題句</span><span class="hint"><b>A2</b> 猜猜結帳會說什麼</span><span class="hint"><b>B1–B2</b> 用英文預測三句結帳用語</span></div>
+</section>
+
+<!-- 2 Cash or Card -->
+<section class="slide" data-title="Cash or Card? 現金還是刷卡">
+  <h2><span class="zone">Cash or Card?</span> 現金還是刷卡？</h2>
+  <div class="row" style="margin-bottom:14px">
+    <button class="btn sel" id="cashBtn">💵 In cash 現金</button>
+    <button class="btn" id="cardBtn">💳 By card 刷卡</button>
+  </div>
+  <div class="panel dialogue" id="dialogue"></div>
+  <p class="sub" style="margin-top:12px">👆 點每一句可以聽發音。切換 cash / card，看看對話怎麼變！</p>
+  <div class="hints"><span class="hint"><b>A1</b> 圈出 total / change</span><span class="hint"><b>A2</b> 兩人分角色讀</span><span class="hint"><b>B1–B2</b> 改金額再演一次</span></div>
+</section>
+
+<!-- 3 Ask at checkout -->
+<section class="slide" data-title="Ask at the Checkout 結帳問句">
+  <h2><span class="zone">Detective Quiz</span> 結帳問句二選一</h2>
+  <p class="sub">先看規則：問付款方式用 <b>How would you like to pay?</b>；問總價用 <b>How much is the total?</b></p>
+  <div class="quiz" id="quiz3"></div>
+  <div class="feedback" id="fb3"></div>
+</section>
+
+<!-- 4 Clues would like -->
+<section class="slide" data-title="Clue Scan 線索掃描 would like">
+  <h2><span class="zone">Clue Scan</span> 線索掃描：would like</h2>
+  <p class="sub">偵探進度 <b id="clueCount">0 / 3</b> — 按按鈕，一條一條揭露線索，歸納規則！</p>
+  <div class="clue say" data-say="I would like to buy these gloves.">🔍 線索 1：I <b>would like to buy</b> these gloves. <span style="color:var(--muted)">我想買這副手套。</span></div>
+  <div class="clue say" data-say="She would like to pay in cash.">🔍 線索 2：She <b>would like to pay</b> in cash. <span style="color:var(--muted)">她想付現金。</span></div>
+  <div class="clue say" data-say="Would you like to save money?">🔍 線索 3：<b>Would you like to save</b> money? <span style="color:var(--muted)">你想省錢嗎？</span></div>
+  <div class="rule" id="clueRule">🎯 規則：would like + <u>to + 原形動詞</u><br><span style="font-size:.62em">would like = want 的禮貌版；問句把 Would 放句首。</span></div>
+  <button class="btn" id="clueBtn" style="margin-top:14px">🔎 掃描下一條線索</button>
+  <div class="hints"><span class="hint"><b>A1</b> 找出 to 後面的動詞</span><span class="hint"><b>B1–B2</b> would like 和 want 語氣差在哪？</span></div>
+</section>
+
+<!-- 5 Pair generator -->
+<section class="slide" data-title="Pair Power 句型生成器">
+  <h2><span class="zone">Pair Power</span> 句型生成器</h2>
+  <p class="sub">選數量和物品，機器幫你組句：<b>a pair of</b>（一雙／一副）→ <b>two pairs of</b>（兩雙，pair 要加 s！）</p>
+  <div class="row" id="qtyRow">
+    <button class="btn sel" data-qty="1">1️⃣ one</button>
+    <button class="btn" data-qty="2">2️⃣ two</button>
+    <button class="btn" data-qty="3">3️⃣ three</button>
+  </div>
+  <div class="row" id="itemRow" style="margin:12px 0">
+    <button class="btn sel" data-item="gloves">🧤 gloves</button>
+    <button class="btn" data-item="socks">🧦 socks</button>
+    <button class="btn" data-item="shoes">👟 shoes</button>
+    <button class="btn" data-item="glasses">👓 glasses</button>
+  </div>
+  <div class="gen-out say" id="genOut" title="點我聽發音"></div>
+  <p class="sub" style="margin-top:10px">👆 點句子聽發音。glasses 沒有單數形，永遠用 a pair of glasses。</p>
+  <div class="hints"><span class="hint"><b>A1</b> 跟讀生成句</span><span class="hint"><b>A2</b> 換數量再讀</span><span class="hint"><b>B1–B2</b> 加顏色和理由：…because they are on sale.</span></div>
+</section>
+
+<!-- 6 Matching -->
+<section class="slide" data-title="Match Up 左右配對">
+  <h2><span class="zone">Match Up</span> 左右配對</h2>
+  <p class="sub">先點左邊英文，再點右邊中文意思。配對成功會變綠並朗讀！</p>
+  <div class="match" id="matchBox"></div>
+  <div class="feedback" id="fb6"></div>
+</section>
+
+<!-- 7 Flip cards money -->
+<section class="slide" data-title="Money Cards 金額翻卡">
+  <h2><span class="zone">Money Cards</span> 金額能量卡</h2>
+  <p class="sub">點卡片翻面看例句；也可以一次全部翻開。</p>
+  <div class="flip-grid" id="flipGrid"></div>
+  <button class="btn" id="flipAll" style="margin-top:14px">🃏 全部翻開</button>
+</section>
+
+<!-- 8 Radar quiz -->
+<section class="slide" data-title="Radar Quiz 雷達測驗">
+  <h2><span class="zone">Radar Quiz</span> 雷達文法測驗</h2>
+  <p class="sub">五題二選一，答對鎖定並朗讀完整句。</p>
+  <div class="quiz" id="quiz8" style="grid-template-columns:1fr;max-width:860px"></div>
+  <div class="feedback" id="fb8"></div>
+</section>
+
+<!-- 9 Bug fix -->
+<section class="slide" data-title="Fix the Bugs 點錯字除蟲">
+  <h2><span class="zone">Fix the Bugs</span> 雷射除蟲大作戰</h2>
+  <p class="sub">每句有一個錯字，點中它就會自動修正！</p>
+  <div class="panel" id="bugBox" style="text-align:left"></div>
+  <div class="feedback" id="fb9"></div>
+</section>
+
+<!-- 10 Sentence builder -->
+<section class="slide" data-title="Sentence Builder 造句高塔">
+  <h2><span class="zone">Sentence Builder</span> 體素造句高塔</h2>
+  <p class="sub" id="builderTask">第 1 / 3 題：點單字卡，依序排出正確句子。</p>
+  <div class="builder-slots" id="slots"></div>
+  <div class="row" id="chips" style="margin-top:14px"></div>
+  <div class="row" style="margin-top:14px">
+    <button class="btn" id="builderClear">🧹 清除重排</button>
+    <button class="btn" id="builderCheck">✅ 檢查</button>
+  </div>
+  <div class="feedback" id="fb10"></div>
+</section>
+
+<!-- 11 Treasure exit -->
+<section class="slide" data-title="Exit Ticket 三鎖寶箱">
+  <h2><span class="zone">Exit Ticket</span> 寶箱終極解鎖</h2>
+  <div class="locks"><span class="lock" id="lock0">🔒</span><span class="lock" id="lock1">🔒</span><span class="lock" id="lock2">🔒</span></div>
+  <div class="quiz" id="quiz11" style="grid-template-columns:1fr;max-width:860px"></div>
+  <div class="chest" id="chest" style="display:none">🧰</div>
+  <div class="coins" id="coins"></div>
+  <div class="feedback" id="fb11"></div>
+  <div class="row" id="endRow" style="display:none">
+    <button class="btn" id="replayBtn">🔁 重新挑戰</button>
+    <span class="hint" style="font-size:17px">下一堂 Mission 03 · Dressing Up 穿搭大作戰 👗</span>
+  </div>
+</section>
+
+</div></main>
+
+<footer>
+  <button class="nav-btn" id="prevBtn">◀ 上一頁</button>
+  <div class="dots" id="dots"></div>
+  <span style="color:var(--muted);font-weight:700">鍵盤 ← → 切換</span>
+  <button class="nav-btn next" id="nextBtn">下一頁 ▶</button>
+</footer>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+let cur=0, xp=0, soundOn=true, voiceOn=true;
+const slides=$$(".slide"), jump=$("#jump"), dots=$("#dots");
+slides.forEach((s,i)=>{
+  const o=document.createElement("option");o.value=i;o.textContent=(i+1)+". "+s.dataset.title;jump.appendChild(o);
+  const d=document.createElement("button");d.className="dot";d.setAttribute("aria-label","第"+(i+1)+"頁");
+  d.onclick=()=>go(i);dots.appendChild(d);
+});
+function go(i){
+  cur=Math.max(0,Math.min(slides.length-1,i));
+  slides.forEach((s,k)=>s.classList.toggle("active",k===cur));
+  $$(".dot").forEach((d,k)=>d.classList.toggle("on",k===cur));
+  jump.value=cur;$("#pageNum").textContent=(cur+1)+" / "+slides.length;
+  $("#progress").style.width=((cur+1)/slides.length*100)+"%";
+  $("#prevBtn").disabled=cur===0;$("#nextBtn").disabled=cur===slides.length-1;
+}
+$("#prevBtn").onclick=()=>go(cur-1);$("#nextBtn").onclick=()=>go(cur+1);
+jump.onchange=()=>go(+jump.value);
+document.addEventListener("keydown",e=>{
+  if(e.key==="ArrowRight")go(cur+1); if(e.key==="ArrowLeft")go(cur-1);
+});
+$("#startBtn").onclick=()=>{beep(880);go(1);};
+
+/* sound + voice */
+let AC=null;
+function beep(f){ if(!soundOn)return; try{
+  AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+  const o=AC.createOscillator(),g=AC.createGain();o.type="square";o.frequency.value=f||660;
+  g.gain.setValueAtTime(.06,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+.18);
+  o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+.2);
+}catch(e){} }
+function speak(t){ if(!voiceOn||!t)return; try{
+  const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.92;
+  speechSynthesis.cancel();speechSynthesis.speak(u);
+}catch(e){} }
+$("#soundBtn").onclick=e=>{soundOn=!soundOn;e.target.textContent=soundOn?"🔊 音效：開":"🔇 音效：關";e.target.classList.toggle("off",!soundOn);};
+$("#voiceBtn").onclick=e=>{voiceOn=!voiceOn;e.target.textContent=voiceOn?"🗣️ 發音：開":"🤐 發音：關";e.target.classList.toggle("off",!voiceOn);if(!voiceOn&&window.speechSynthesis)speechSynthesis.cancel();};
+$("#fsBtn").onclick=()=>{try{
+  if(document.fullscreenElement)document.exitFullscreen();
+  else document.documentElement.requestFullscreen();
+}catch(e){}};
+document.addEventListener("click",e=>{
+  const el=e.target.closest("[data-say]"); if(el)speak(el.dataset.say);
+});
+function addXP(n,el){ if(el&&el.dataset.done)return; if(el)el.dataset.done="1";
+  xp+=n;$("#xp").textContent=xp;beep(990); }
+
+/* generic binary quiz builder */
+function buildQuiz(boxId,items,fbId,onRight){
+  const box=document.getElementById(boxId);
+  items.forEach(it=>{
+    const card=document.createElement("div");card.className="qcard";
+    const q=document.createElement("div");q.className="q";q.innerHTML=it.q;card.appendChild(q);
+    it.opts.forEach(op=>{
+      const b=document.createElement("button");b.className="opt";b.textContent=op;
+      b.onclick=()=>{
+        if(op===it.a){
+          b.classList.add("right");[...card.querySelectorAll(".opt")].forEach(x=>x.disabled=true);
+          addXP(50,b);speak(it.say||it.q.replace(/<[^>]+>/g,"").replace("___",it.a));
+          if(fbId)document.getElementById(fbId).textContent="✅ 答對了！+50 XP";
+          if(onRight)onRight(it);
+        }else{
+          b.classList.add("wrong");beep(220);
+          if(fbId)document.getElementById(fbId).textContent="❌ 再想想看，偵探！";
+          setTimeout(()=>b.classList.remove("wrong"),600);
+        }
+      };
+      card.appendChild(b);
+    });
+    box.appendChild(card);
+  });
+}
+
+/* slide 2 dialogue toggle */
+const DIALOGUES={
+ cash:[
+  ["Clerk 店員","Good evening! Would you like a bag?","晚安！需要袋子嗎？"],
+  ["Mia","Yes, please. I'll take two pairs of gloves.","好，我要這兩副手套。"],
+  ["Clerk 店員","The total is six hundred and forty dollars.","總共 640 元。"],
+  ["Mia","Here is one thousand dollars. In cash, please.","這是 1,000 元，付現金。"],
+  ["Clerk 店員","Here's your change — three hundred and sixty dollars.","這是找您的 360 元。"],
+  ["Mia","Thank you! I saved a lot today.","謝謝！我今天省了不少。"]],
+ card:[
+  ["Clerk 店員","Good evening! Would you like a bag?","晚安！需要袋子嗎？"],
+  ["Mia","Yes, please. I'll take two pairs of gloves.","好，我要這兩副手套。"],
+  ["Clerk 店員","The total is six hundred and forty dollars. How would you like to pay?","總共 640 元。您想怎麼付？"],
+  ["Mia","By card, please. The price is not high.","刷卡，謝謝。價格不高。"],
+  ["Clerk 店員","Please tap your card here. All done!","請在這裡感應卡片。完成了！"],
+  ["Mia","Great. I'll come again tomorrow.","太好了，我明天再來。"]]
+};
+function renderDialogue(mode){
+  $("#dialogue").innerHTML=DIALOGUES[mode].map(l=>
+    `<div class="say" data-say="${l[1]}"><span class="who">${l[0]}：</span>${l[1]} <span class="zh">${l[2]}</span> 🔊</div>`).join("");
+  $("#cashBtn").classList.toggle("sel",mode==="cash");
+  $("#cardBtn").classList.toggle("sel",mode==="card");
+}
+$("#cashBtn").onclick=()=>{renderDialogue("cash");speak("In cash, please.");};
+$("#cardBtn").onclick=()=>{renderDialogue("card");speak("By card, please.");};
+renderDialogue("cash");
+
+/* slide 3 quiz */
+buildQuiz("quiz3",[
+ {q:"店員問付款方式：___ would you like to pay?",opts:["How","How much"],a:"How",say:"How would you like to pay?"},
+ {q:"客人問總價：How much is the ___?",opts:["total","change"],a:"total",say:"How much is the total?"},
+ {q:"付現金的說法：I'll pay ___ cash.",opts:["in","by"],a:"in",say:"I'll pay in cash."},
+ {q:"刷卡的說法：I'll pay ___ card.",opts:["in","by"],a:"by",say:"I'll pay by card."}
+],"fb3");
+
+/* slide 4 clues */
+let clueN=0;
+$("#clueBtn").onclick=()=>{
+  const clues=$$(".clue");
+  if(clueN<clues.length){
+    clues[clueN].classList.add("show");speak(clues[clueN].dataset.say);clueN++;
+    $("#clueCount").textContent=clueN+" / 3";addXP(30,clues[clueN-1]);
+    if(clueN===3){$("#clueRule").classList.add("show");$("#clueBtn").textContent="🎯 規則揭曉！";speak("Would like plus to plus verb.");}
+  }
+};
+
+/* slide 5 generator */
+let qty=1,item="gloves";
+const QTY={1:"a pair of",2:"two pairs of",3:"three pairs of"};
+function gen(){
+  const s="I'll take "+QTY[qty]+" "+item+".";
+  const out=$("#genOut");out.textContent="🧤 "+s+" 🔊";out.dataset.say=s;
+}
+$("#qtyRow").addEventListener("click",e=>{
+  const b=e.target.closest("[data-qty]");if(!b)return;
+  qty=+b.dataset.qty;$$("#qtyRow .btn").forEach(x=>x.classList.toggle("sel",x===b));gen();speak($("#genOut").dataset.say);
+});
+$("#itemRow").addEventListener("click",e=>{
+  const b=e.target.closest("[data-item]");if(!b)return;
+  item=b.dataset.item;$$("#itemRow .btn").forEach(x=>x.classList.toggle("sel",x===b));gen();speak($("#genOut").dataset.say);
+});
+gen();
+
+/* slide 6 matching */
+const PAIRS=[["pair","一雙／一副"],["total","總額"],["change","找零"],["save","省下"],["thousand","一千"]];
+const rightOrder=[2,4,0,3,1];let pickL=null,matched=0;
+(function(){
+  const box=$("#matchBox");
+  PAIRS.forEach((p,i)=>{
+    const l=document.createElement("button");l.className="mbtn";l.textContent="🔊 "+p[0];l.dataset.i=i;
+    l.onclick=()=>{ if(l.classList.contains("done"))return;
+      $$("#matchBox .mbtn").forEach(x=>x.classList.remove("pick"));l.classList.add("pick");pickL=l;speak(p[0]); };
+    const ri=rightOrder[i];
+    const r=document.createElement("button");r.className="mbtn";r.textContent=PAIRS[ri][1];r.dataset.i=ri;
+    r.onclick=()=>{ if(r.classList.contains("done")||!pickL)return;
+      if(+pickL.dataset.i===ri){
+        pickL.classList.add("done");r.classList.add("done");pickL.classList.remove("pick");
+        addXP(40,r);speak(PAIRS[ri][0]);matched++;pickL=null;
+        $("#fb6").textContent=matched===PAIRS.length?"🎉 全部配對成功！":"✅ 配對成功！"+matched+" / "+PAIRS.length;
+      }else{ beep(220);$("#fb6").textContent="❌ 不是這一組，再試一次。"; }
+    };
+    box.appendChild(l);box.appendChild(r);
+  });
+})();
+
+/* slide 7 flip cards */
+const CARDS=[
+ ["thousand","一千","One thousand dollars.","💴"],
+ ["total","總額","The total is NT$640.","🧾"],
+ ["change","找零","Here's your change.","🪙"],
+ ["high","（價格）高的","The price is too high.","📈"],
+ ["save","省下","I saved NT$200.","🐷"],
+ ["tomorrow","明天","I'll come again tomorrow.","📅"],
+ ["take","拿／買下","I'll take two pairs.","🛍️"],
+ ["pay","付款","How would you like to pay?","💳"]
+];
+CARDS.forEach(c=>{
+  const b=document.createElement("button");b.className="flip";
+  b.innerHTML=`<div class="flip-in">
+    <div class="face"><div style="font-size:40px">${c[3]}</div><div class="w">${c[0]}</div><div class="s">點我翻面</div></div>
+    <div class="face back"><div class="w" style="color:var(--green)">${c[1]}</div><div class="s say" data-say="${c[2]}">${c[2]} 🔊</div></div>
+  </div>`;
+  b.onclick=()=>{b.classList.toggle("open");if(b.classList.contains("open")){addXP(20,b);speak(c[0]+". "+c[2]);}};
+  $("#flipGrid").appendChild(b);
+});
+$("#flipAll").onclick=()=>$$(".flip").forEach(f=>f.classList.add("open"));
+
+/* slide 8 radar */
+buildQuiz("quiz8",[
+ {q:"I would like ___ these gloves.",opts:["buy","to buy"],a:"to buy",say:"I would like to buy these gloves."},
+ {q:"She'll take two ___ of socks.",opts:["pair","pairs"],a:"pairs",say:"She'll take two pairs of socks."},
+ {q:"The price is too ___. I can't buy it.",opts:["high","tomorrow"],a:"high",say:"The price is too high."},
+ {q:"Here's your ___. Three hundred dollars.",opts:["total","change"],a:"change",say:"Here's your change."},
+ {q:"We will save money and come back ___.",opts:["tomorrow","thousand"],a:"tomorrow",say:"We will come back tomorrow."}
+],"fb8");
+
+/* slide 9 bugs */
+const BUGS=[
+ {words:["Did","you","paid","in","cash?"],bad:2,fix:"pay",why:"Did 後面用原形動詞 pay。",say:"Did you pay in cash?"},
+ {words:["I'll","take","two","pair","of","gloves."],bad:3,fix:"pairs",why:"two 後面 pair 要加 s → pairs。",say:"I'll take two pairs of gloves."},
+ {words:["I","would","like","buy","a","cap."],bad:3,fix:"to buy",why:"would like 後面要加 to → to buy。",say:"I would like to buy a cap."}
+];
+let bugsFixed=0;
+BUGS.forEach(bg=>{
+  const div=document.createElement("div");div.className="bug-sentence";
+  bg.words.forEach((w,i)=>{
+    const sp=document.createElement("span");sp.className="bug-word";sp.textContent=w;
+    sp.onclick=()=>{
+      if(sp.classList.contains("fixed"))return;
+      if(i===bg.bad){
+        sp.textContent=bg.fix;sp.classList.add("fixed");bugsFixed++;addXP(60,sp);speak(bg.say);
+        $("#fb9").textContent="✅ 除蟲成功！"+bg.why+"（"+bugsFixed+" / 3）";
+      }else{
+        sp.classList.add("nope");beep(220);
+        $("#fb9").textContent="❌ 這裡沒錯，錯字在別處！";
+        setTimeout(()=>sp.classList.remove("nope"),600);
+      }
+    };
+    div.appendChild(sp);div.appendChild(document.createTextNode(" "));
+  });
+  $("#bugBox").appendChild(div);
+});
+
+/* slide 10 builder */
+const TASKS=[
+ {words:["How","would","you","like","to","pay?"],hint:"問付款方式"},
+ {words:["I'll","take","two","pairs","of","gloves."],hint:"買兩副手套"},
+ {words:["The","total","is","six","hundred","dollars."],hint:"總價六百元"}
+];
+let taskI=0,picked=[];
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function renderTask(){
+  picked=[];$("#slots").innerHTML="";$("#chips").innerHTML="";$("#fb10").textContent="";
+  if(taskI>=TASKS.length){
+    $("#builderTask").textContent="🏆 造句高塔完成！三句全對。";
+    $("#slots").innerHTML="<span class='big'>🎉 Great job, detective!</span>";return;
+  }
+  $("#builderTask").textContent="第 "+(taskI+1)+" / 3 題（"+TASKS[taskI].hint+"）：點單字卡，依序排出正確句子。";
+  shuffle(TASKS[taskI].words.map((w,i)=>({w,i}))).forEach(o=>{
+    const c=document.createElement("button");c.className="chip";c.textContent=o.w;c.dataset.i=o.i;
+    c.onclick=()=>{
+      c.classList.add("used");picked.push(o.i);
+      const s=document.createElement("span");s.className="chip in-slot";s.textContent=o.w;
+      $("#slots").appendChild(s);speak(o.w.replace(/[?.]/g,""));
+    };
+    $("#chips").appendChild(c);
+  });
+}
+$("#builderClear").onclick=renderTask;
+$("#builderCheck").onclick=()=>{
+  if(taskI>=TASKS.length)return;
+  const ok=picked.length===TASKS[taskI].words.length&&picked.every((v,i)=>v===i);
+  if(ok){
+    addXP(80);speak(TASKS[taskI].words.join(" "));
+    $("#fb10").textContent="✅ 正確！+80 XP";taskI++;
+    setTimeout(renderTask,1100);
+  }else{
+    beep(220);$("#fb10").textContent="❌ 順序還不對，清除重排再試一次。";
+  }
+};
+renderTask();
+
+/* slide 11 treasure */
+let locksOpen=0;
+buildQuiz("quiz11",[
+ {q:"How would you like to ___?",opts:["pay","paid"],a:"pay",say:"How would you like to pay?"},
+ {q:"I'll take a ___ of glasses.",opts:["pair","pairs"],a:"pair",say:"I'll take a pair of glasses."},
+ {q:"You pay NT$1,000 for NT$640 gloves. Your change is ___.",opts:["NT$360","NT$460"],a:"NT$360",say:"Your change is three hundred and sixty dollars."}
+],"fb11",()=>{
+  const lk=$("#lock"+locksOpen);lk.textContent="🔓";lk.classList.add("open");locksOpen++;
+  if(locksOpen===3){
+    $("#chest").style.display="block";$("#coins").textContent="🪙 🪙 🪙 ✨ 🪙 🪙 🪙";
+    $("#fb11").textContent="🎉 寶箱開啟！Mission 02 完成，目前 XP："+xp;
+    $("#endRow").style.display="flex";beep(1320);speak("Mission accomplished!");
+  }
+});
+$("#replayBtn").onclick=()=>location.reload();
+
+go(0);
+</script>
+</body>
+</html>

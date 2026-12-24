@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STYLE QUEST: MISSION 03 - Dressing Up</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#1e293b;--muted:#64748b;--indigo:#4f46e5;--violet:#7c3aed;--pink:#db2777;--green:#16a34a;--amber:#f59e0b;--line:#e2e8f0}
+body{font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;color:var(--ink);min-height:100vh;display:flex;flex-direction:column;
+ background:#fbf6ea;background-image:linear-gradient(#e7dfc8 1px,transparent 1px),linear-gradient(90deg,#e7dfc8 1px,transparent 1px);background-size:28px 28px}
+header{background:#ffffffee;border-bottom:2px solid var(--line);padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:6;backdrop-filter:blur(4px)}
+.logo{font-weight:900;font-size:20px;color:var(--indigo)} .logo span{color:var(--pink)}
+.stat{background:#eef2ff;border:2px solid #c7d2fe;border-radius:99px;padding:4px 14px;font-weight:900;font-size:16px}
+.stat b{color:var(--indigo)}
+.progress-wrap{flex:1;min-width:90px;height:14px;background:#e2e8f0;border-radius:99px;overflow:hidden}
+#progress{height:100%;width:11%;background:linear-gradient(90deg,var(--indigo),var(--pink));transition:width .35s}
+.btn{border:none;cursor:pointer;font-weight:900;font-size:16px;padding:9px 18px;border-radius:99px;color:#fff;background:linear-gradient(90deg,var(--indigo),var(--violet));box-shadow:0 4px 14px #4f46e555}
+.btn:active{transform:translateY(2px)}
+.btn.ghost{background:#fff;color:var(--indigo);border:2px solid #c7d2fe;box-shadow:none}
+.btn.sel{background:linear-gradient(90deg,var(--pink),var(--amber))}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.pills{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;padding:12px 10px 2px}
+.pill{border:2px solid #c7d2fe;background:#fff;color:var(--muted);font-weight:900;font-size:15px;padding:7px 15px;border-radius:99px;cursor:pointer}
+.pill.on{background:linear-gradient(90deg,var(--indigo),var(--violet));color:#fff;border-color:transparent}
+.pill.done{border-color:var(--green);color:var(--green)}
+main{flex:1;width:min(1180px,100%);margin:0 auto;padding:16px}
+.stage{display:none;background:#fff;border:2px solid var(--line);border-radius:26px;box-shadow:0 14px 40px #92400e22;padding:clamp(18px,3vw,38px);text-align:center;animation:pop .3s ease;min-height:560px}
+.stage.active{display:block}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h1{font-size:clamp(42px,7vw,80px);color:var(--indigo);line-height:1.05}h1 .p{color:var(--pink)}
+h2{font-size:clamp(27px,4vw,44px);color:var(--indigo);margin-bottom:8px}h2 .p{color:var(--pink)}
+.sub{font-size:clamp(16px,2.1vw,23px);color:var(--muted);margin-bottom:16px;line-height:1.55}
+.big{font-size:clamp(21px,3vw,34px);line-height:1.55;font-weight:800}
+.row{display:flex;gap:11px;flex-wrap:wrap;justify-content:center;align-items:center}
+.say{cursor:pointer}.say:hover{filter:brightness(1.15)}
+.hints{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:16px}
+.hint{font-size:15px;background:#fffbeb;border:2px dashed #fcd34d;border-radius:10px;padding:6px 12px;color:#92400e}
+.hint b{color:var(--pink)}
+.grid{display:grid;gap:13px}
+.target-grid{grid-template-columns:repeat(4,1fr);max-width:920px;margin:0 auto}
+.collect-grid{grid-template-columns:repeat(6,1fr)}
+.cloth{border:3px solid var(--line);background:#fff;border-radius:18px;padding:16px 8px;cursor:pointer;font-family:inherit;transition:.15s}
+.cloth:hover{border-color:#a5b4fc;transform:translateY(-3px)}
+.cloth .emo{font-size:clamp(38px,5vw,56px);line-height:1.15}
+.cloth .w{font-size:clamp(17px,2.2vw,24px);font-weight:900;color:var(--ink)}
+.cloth .zh{font-size:15px;color:var(--muted)}
+.cloth.locked{border-color:var(--pink);background:#fdf2f8;box-shadow:0 0 0 3px #fbcfe8}
+.cloth.collected{border-color:var(--green);background:#f0fdf4}
+.cloth.collected .w::after{content:" ✓";color:var(--green)}
+.sentence{background:#eef2ff;border:3px solid #c7d2fe;border-radius:18px;padding:18px 24px;font-size:clamp(23px,3.4vw,40px);font-weight:900;color:var(--indigo);max-width:960px;margin:16px auto;cursor:pointer}
+.feedback{min-height:32px;font-weight:900;color:var(--green);font-size:clamp(16px,2.1vw,22px);margin-top:12px}
+.panel{background:#f8fafc;border:2px solid var(--line);border-radius:18px;padding:18px 22px;max-width:980px;margin:0 auto;text-align:left}
+.opt{display:inline-block;margin:5px;border:3px solid #c7d2fe;background:#fff;color:var(--ink);font-weight:900;font-size:clamp(17px,2.2vw,25px);padding:10px 22px;border-radius:14px;cursor:pointer;font-family:inherit}
+.opt.right{background:var(--green);color:#fff;border-color:var(--green)}
+.opt.wrong{background:#dc2626;color:#fff;border-color:#dc2626;animation:shake .3s}
+.opt:disabled{cursor:default}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.avatar{font-size:clamp(80px,12vw,140px);line-height:1.1}
+.worn{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;min-height:52px;margin:10px 0}
+.worn span{background:#fdf2f8;border:2px solid #f9a8d4;border-radius:99px;padding:6px 16px;font-weight:900;font-size:18px}
+.tabs{display:flex;gap:9px;justify-content:center;margin-bottom:16px;flex-wrap:wrap}
+.chat{max-width:760px;margin:0 auto;text-align:left;display:none}
+.chat.show{display:block}
+.bubble{max-width:82%;padding:13px 18px;border-radius:20px;margin:10px 0;font-size:clamp(18px,2.4vw,27px);font-weight:700;line-height:1.5;cursor:pointer}
+.bubble.a{background:#eef2ff;border-bottom-left-radius:4px}
+.bubble.b{background:#fdf2f8;border-bottom-right-radius:4px;margin-left:auto}
+.bubble .zh{display:block;font-size:.68em;color:var(--muted);font-weight:600}
+.cheat{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;text-align:left}
+.cheat .col{background:#f8fafc;border:2px solid var(--line);border-radius:18px;padding:16px}
+.cheat h3{color:var(--pink);font-size:21px;margin-bottom:10px}
+.cheat .item{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:11px;padding:8px 12px;margin:6px 0;font-weight:800;font-size:17px;cursor:pointer;font-family:inherit;color:var(--ink)}
+.steps{display:flex;gap:9px;justify-content:center;margin:12px 0}
+.step{width:42px;height:42px;border-radius:50%;border:3px solid #c7d2fe;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:19px;color:var(--muted);background:#fff}
+.step.done{background:var(--green);border-color:var(--green);color:#fff}
+.step.now{border-color:var(--pink);color:var(--pink)}
+.cert{display:none;border:5px double var(--amber);border-radius:22px;background:linear-gradient(180deg,#fffbeb,#fff);padding:28px;max-width:760px;margin:18px auto}
+.cert.show{display:block;animation:pop .4s}
+footer{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;max-width:1180px;width:100%;margin:0 auto}
+.modal{display:none;position:fixed;inset:0;background:#1e293bcc;z-index:20;align-items:center;justify-content:center;padding:18px}
+.modal.show{display:flex}
+.modal-box{background:#fff;border-radius:24px;padding:26px;max-width:900px;width:100%;max-height:88vh;overflow:auto;text-align:center}
+.ov-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.ov{border:3px solid var(--line);border-radius:16px;padding:18px 10px;background:#f8fafc;cursor:pointer;font-family:inherit;font-weight:900;font-size:17px;color:var(--ink)}
+.ov:hover{border-color:var(--indigo)}
+@media(max-width:820px){.collect-grid{grid-template-columns:repeat(3,1fr)}.target-grid{grid-template-columns:repeat(2,1fr)}.cheat{grid-template-columns:1fr}.ov-grid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header>
+  <span class="logo">STYLE <span>QUEST</span> 03</span>
+  <span class="stat">⭐ 星星 <b id="stars">0</b></span>
+  <span class="stat">🏅 徽章 <b id="badges">0 / 5</b></span>
+  <div class="progress-wrap"><div id="progress"></div></div>
+  <span class="stat" id="pct">11%</span>
+  <button class="btn ghost" id="overviewBtn">🗂️ 總覽跳關</button>
+  <button class="btn ghost" id="speedBtn">🗣️ 語速 1.0x</button>
+  <button class="btn ghost" id="fsBtn">⛶ 全螢幕</button>
+</header>
+<nav class="pills" id="pills"></nav>
+
+<main id="main">
+
+<!-- Stage 0 -->
+<section class="stage" data-title="任務開始">
+  <div style="font-size:52px">👗 🧢 👕 👓 👟</div>
+  <h1>STYLE <span class="p">QUEST</span></h1>
+  <div style="font-size:clamp(25px,3.8vw,44px);font-weight:900;color:var(--pink)">MISSION 03 · Dressing Up</div>
+  <p class="sub">穿搭大作戰 — 收集 17 件衣物，學會描述穿著！<br>
+  ⭐ What is she wearing?　⭐ She is wearing a red dress.　⭐ Put on / Take off</p>
+  <button class="btn" id="startBtn" style="font-size:24px;padding:16px 44px">▶ 任務開始 Start</button>
+  <div class="hints"><span class="hint"><b>A1</b> 跟讀標題句</span><span class="hint"><b>A2</b> 說出你今天穿的一件衣物</span><span class="hint"><b>B1–B2</b> 用 wearing 描述自己</span></div>
+</section>
+
+<!-- Stage 1 Target -->
+<section class="stage" data-title="尋找目標">
+  <h2>🎯 Stage 1 <span class="p">尋找目標</span> Target Acquired!</h2>
+  <p class="sub">點一件衣物鎖定目標，聽聽怎麼問、怎麼答。</p>
+  <div class="grid target-grid" id="targetGrid"></div>
+  <div class="sentence say" id="targetSentence" data-say="What are you looking for?">What are you looking for? 🔊</div>
+  <div class="feedback" id="fb1"></div>
+</section>
+
+<!-- Stage 2 Collection -->
+<section class="stage" data-title="衣物收集庫">
+  <h2>🗂️ Stage 2 <span class="p">衣物收集庫</span></h2>
+  <p class="sub">點卡片收集衣物（聽發音＋看中文）：已收集 <b id="collectCount">0 / 17</b></p>
+  <div class="grid collect-grid" id="collectGrid"></div>
+  <div class="panel" style="margin-top:20px;text-align:center">
+    <div class="big">🎧 聽音辨字挑戰</div>
+    <p class="sub" style="margin:6px 0">按播放，聽到哪個單字就選哪個！</p>
+    <button class="btn" id="listenPlay">🔊 播放單字</button>
+    <div id="listenOpts" style="margin-top:12px"></div>
+    <div class="feedback" id="fbListen"></div>
+  </div>
+</section>
+
+<!-- Stage 3 Wardrobe -->
+<section class="stage" data-title="衣櫃雷達">
+  <h2>🪞 Stage 3 <span class="p">衣櫃雷達</span> Wardrobe</h2>
+  <p class="sub">選角色、顏色和衣物，生成穿搭句。</p>
+  <div class="row" id="whoRow">
+    <button class="btn sel" data-who="She">👧 She</button>
+    <button class="btn ghost" data-who="He">👦 He</button>
+  </div>
+  <div class="row" id="colorRow" style="margin:12px 0"></div>
+  <div class="row" id="wearRow"></div>
+  <div class="sentence say" id="wearSentence"></div>
+  <div class="hints"><span class="hint"><b>A1</b> 換衣物跟讀</span><span class="hint"><b>A2</b> 加顏色讀完整句</span><span class="hint"><b>B1–B2</b> 用 and 描述兩件</span></div>
+</section>
+
+<!-- Stage 4 Commands -->
+<section class="stage" data-title="穿搭指令">
+  <h2>🎮 Stage 4 <span class="p">穿搭指令</span> Put On / Take Off</h2>
+  <p class="sub">按指令操控角色換裝，句子會同步朗讀。</p>
+  <div class="avatar" id="avatar">🧍</div>
+  <div class="worn" id="wornBox"><span style="background:#f1f5f9;border-color:var(--line);color:var(--muted)">還沒穿上任何東西</span></div>
+  <div class="row" id="cmdRow"></div>
+  <div class="sentence say" id="cmdSentence" data-say="Put on your cap.">Put on your cap. 🔊</div>
+  <div class="hints"><span class="hint"><b>A1</b> 跟著做動作</span><span class="hint"><b>B1–B2</b> 下指令考同學：Put it on!</span></div>
+</section>
+
+<!-- Stage 5 Dialogues -->
+<section class="stage" data-title="對話連線">
+  <h2>💬 Stage 5 <span class="p">對話連線</span></h2>
+  <p class="sub">三組原創穿搭對話，點泡泡聽發音。</p>
+  <div class="tabs" id="chatTabs"></div>
+  <div id="chatBox"></div>
+  <button class="btn" id="chatPlayAll" style="margin-top:14px">🔊 整段朗讀</button>
+  <div class="hints"><span class="hint"><b>A1</b> 跟讀每一句</span><span class="hint"><b>A2</b> 兩人分角色</span><span class="hint"><b>B1–B2</b> 換衣物自編對話</span></div>
+</section>
+
+<!-- Stage 6 Cheat sheet -->
+<section class="stage" data-title="總複習小抄">
+  <h2>📋 Stage 6 <span class="p">探險家小抄</span> Cheat Sheet</h2>
+  <p class="sub">點任何一張卡複習發音。</p>
+  <div class="cheat">
+    <div class="col"><h3>👕 Clothes 衣物</h3><div id="cheatClothes"></div></div>
+    <div class="col"><h3>👖 Pair Words</h3><div id="cheatPair"></div></div>
+    <div class="col"><h3>💬 Sentences 句型</h3><div id="cheatSent"></div></div>
+  </div>
+</section>
+
+<!-- Stage 7 Runway -->
+<section class="stage" data-title="伸展台實戰">
+  <h2>🌟 Stage 7 <span class="p">伸展台實戰</span> Runway</h2>
+  <p class="sub">聽指令完成指定穿搭，選對才前進！</p>
+  <div class="steps" id="runSteps"></div>
+  <div class="sentence say" id="runCmd"></div>
+  <div class="row" id="runOpts"></div>
+  <div class="feedback" id="fb7"></div>
+</section>
+
+<!-- Stage 8 Settlement -->
+<section class="stage" data-title="任務結算">
+  <h2>🏅 Stage 8 <span class="p">任務結算</span> Exit Ticket</h2>
+  <p class="sub">三題全對，頒發證書！</p>
+  <div id="quiz8" style="max-width:860px;margin:0 auto;text-align:left"></div>
+  <div class="feedback" id="fb8"></div>
+  <div class="cert" id="cert">
+    <div style="font-size:64px">🏆</div>
+    <div class="big" style="color:var(--indigo)">Dressing Up Master</div>
+    <p class="sub" id="certText"></p>
+    <div class="row">
+      <button class="btn" id="replayBtn">🔁 再玩一次</button>
+      <span class="hint" style="font-size:16px">下一堂 Mission 04 · Future Plans 🔮</span>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <button class="btn ghost" id="prevBtn">◀ 上一關</button>
+  <span style="color:var(--muted);font-weight:700">鍵盤 ← → 切換關卡</span>
+  <button class="btn" id="nextBtn">下一關 ▶</button>
+</footer>
+
+<div class="modal" id="overview">
+  <div class="modal-box">
+    <h2>🗂️ 關卡總覽</h2>
+    <p class="sub">點任一關直接跳過去（對應簡報 Stage 0–8）</p>
+    <div class="ov-grid" id="ovGrid"></div>
+    <button class="btn ghost" id="ovClose" style="margin-top:18px">關閉</button>
+  </div>
+</div>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const CLOTHES=[
+ ["dress","洋裝","👗","a"],["cap","棒球帽","🧢","a"],["shirt","襯衫","👔","a"],
+ ["belt","皮帶","〰️","a"],["jeans","牛仔褲","👖","pair"],["sock","襪子","🧦","pair"],
+ ["tie","領帶","👔","a"],["pants","長褲","👖","pair"],["shoe","鞋子","👟","pair"],
+ ["T-shirt","T恤","👕","a"],["shorts","短褲","🩳","pair"],["hat","帽子","🎩","a"],
+ ["coat","外套","🧥","a"],["skirt","裙子","🩱","a"],["glasses","眼鏡","👓","pair"],
+ ["ring","戒指","💍","a"],["take off","脫下","🧥","verb"]
+];
+let cur=0, stars=0, badges=0, rate=1.0;
+const stages=$$(".stage"), visited=new Set([0]);
+function addStars(n,el){ if(el&&el.dataset.done)return; if(el)el.dataset.done="1";
+  stars+=n;$("#stars").textContent=stars; }
+function addBadge(){ if(badges<5){badges++;$("#badges").textContent=badges+" / 5";} }
+function speak(t){ if(!t)return; try{
+  const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=rate;
+  speechSynthesis.cancel();speechSynthesis.speak(u);
+}catch(e){} }
+document.addEventListener("click",e=>{
+  const el=e.target.closest("[data-say]"); if(el)speak(el.dataset.say);
+});
+
+/* navigation */
+const pills=$("#pills"), ovGrid=$("#ovGrid");
+stages.forEach((s,i)=>{
+  const p=document.createElement("button");p.className="pill";
+  p.textContent="Stage "+i+" "+s.dataset.title;p.onclick=()=>go(i);pills.appendChild(p);
+  const o=document.createElement("button");o.className="ov";
+  o.textContent="Stage "+i+"\n"+s.dataset.title;o.onclick=()=>{$("#overview").classList.remove("show");go(i);};
+  ovGrid.appendChild(o);
+});
+function go(i){
+  cur=Math.max(0,Math.min(stages.length-1,i));visited.add(cur);
+  stages.forEach((s,k)=>s.classList.toggle("active",k===cur));
+  $$(".pill").forEach((p,k)=>{
+    p.classList.toggle("on",k===cur);
+    p.classList.toggle("done",visited.has(k)&&k!==cur);
+    p.textContent=(visited.has(k)&&k!==cur?"✓ ":"")+"Stage "+k+" "+stages[k].dataset.title;
+  });
+  const pct=Math.round((cur+1)/stages.length*100);
+  $("#progress").style.width=pct+"%";$("#pct").textContent=pct+"%";
+  $("#prevBtn").disabled=cur===0;$("#nextBtn").disabled=cur===stages.length-1;
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+$("#prevBtn").onclick=()=>go(cur-1);$("#nextBtn").onclick=()=>go(cur+1);
+$("#startBtn").onclick=()=>{speak("Mission three. Dressing up!");go(1);};
+document.addEventListener("keydown",e=>{
+  if(e.key==="ArrowRight")go(cur+1); if(e.key==="ArrowLeft")go(cur-1);
+});
+$("#overviewBtn").onclick=()=>$("#overview").classList.add("show");
+$("#ovClose").onclick=()=>$("#overview").classList.remove("show");
+$("#overview").addEventListener("click",e=>{if(e.target.id==="overview")e.target.classList.remove("show");});
+$("#speedBtn").onclick=e=>{
+  rate=rate===1?0.8:rate===0.8?1.2:1;
+  e.target.textContent="🗣️ 語速 "+rate.toFixed(1)+"x";speak("What is she wearing?");
+};
+$("#fsBtn").onclick=()=>{try{
+  if(document.fullscreenElement)document.exitFullscreen();
+  else document.documentElement.requestFullscreen();
+}catch(e){}};
+
+/* stage 1 target */
+const TARGETS=[["shirt","襯衫","👔","a blue shirt"],["jeans","牛仔褲","👖","a pair of jeans"],
+ ["dress","洋裝","👗","a red dress"],["glasses","眼鏡","👓","a pair of glasses"],
+ ["cap","棒球帽","🧢","a black cap"],["shoes","鞋子","👟","a pair of shoes"],
+ ["skirt","裙子","🩱","a pink skirt"],["coat","外套","🧥","a warm coat"]];
+TARGETS.forEach(t=>{
+  const b=document.createElement("button");b.className="cloth";
+  b.innerHTML=`<div class="emo">${t[2]}</div><div class="w">${t[0]}</div><div class="zh">${t[1]}</div>`;
+  b.onclick=()=>{
+    $$("#targetGrid .cloth").forEach(x=>x.classList.remove("locked"));b.classList.add("locked");
+    const s="What are you looking for? I'm looking for "+t[3]+".";
+    const el=$("#targetSentence");el.textContent=s+" 🔊";el.dataset.say=s;speak(s);
+    addStars(10,b);$("#fb1").textContent="🎯 鎖定目標："+t[3]+"（+10 星）";
+  };
+  $("#targetGrid").appendChild(b);
+});
+
+/* stage 2 collection + listening */
+let collected=0;
+CLOTHES.forEach(c=>{
+  const b=document.createElement("button");b.className="cloth";
+  b.innerHTML=`<div class="emo">${c[2]}</div><div class="w">${c[0]}</div><div class="zh">${c[1]}</div>`;
+  b.onclick=()=>{
+    speak(c[0]);
+    if(!b.classList.contains("collected")){
+      b.classList.add("collected");collected++;addStars(5);
+      $("#collectCount").textContent=collected+" / 17";
+      if(collected===17){addBadge();$("#collectCount").textContent="17 / 17 🎉 收集完成！+徽章";}
+    }
+  };
+  $("#collectGrid").appendChild(b);
+});
+const LISTEN=[["skirt",["skirt","shirt","shorts","sock"]],
+ ["glasses",["cap","glasses","coat","ring"]],
+ ["jeans",["tie","belt","jeans","dress"]],
+ ["hat",["hat","cap","coat","sock"]]];
+let listenI=0;
+function renderListen(){
+  const box=$("#listenOpts");box.innerHTML="";
+  if(listenI>=LISTEN.length){$("#fbListen").textContent="🎧 聽音辨字完成！";addBadge();return;}
+  LISTEN[listenI][1].forEach(op=>{
+    const b=document.createElement("button");b.className="opt";b.textContent=op;
+    b.onclick=()=>{
+      if(op===LISTEN[listenI][0]){
+        b.classList.add("right");addStars(20,b);speak(op);
+        $("#fbListen").textContent="✅ 聽對了："+op+"！";
+        listenI++;setTimeout(renderListen,1000);
+      }else{
+        b.classList.add("wrong");$("#fbListen").textContent="❌ 再聽一次看看。";
+        setTimeout(()=>b.classList.remove("wrong"),600);
+      }
+    };
+    box.appendChild(b);
+  });
+}
+$("#listenPlay").onclick=()=>{ if(listenI<LISTEN.length)speak(LISTEN[listenI][0]); };
+renderListen();
+
+/* stage 3 wardrobe */
+let who="She", color="red", wearItem=["dress","a"];
+const COLORS=[["red","🔴"],["blue","🔵"],["pink","🩷"],["black","⚫"],["white","⚪"],["green","🟢"]];
+COLORS.forEach(c=>{
+  const b=document.createElement("button");b.className="btn ghost"+(c[0]==="red"?" sel":"");
+  b.textContent=c[1]+" "+c[0];b.dataset.color=c[0];
+  b.onclick=()=>{color=c[0];$$("#colorRow .btn").forEach(x=>x.classList.toggle("sel",x===b));wearGen(true);};
+  $("#colorRow").appendChild(b);
+});
+[["dress","a","👗"],["shirt","a","👕"],["skirt","a","🩱"],["cap","a","🧢"],
+ ["jeans","pair","👖"],["shoes","pair","👟"],["glasses","pair","👓"],["socks","pair","🧦"]].forEach(w=>{
+  const b=document.createElement("button");b.className="btn ghost"+(w[0]==="dress"?" sel":"");
+  b.textContent=w[2]+" "+w[0];
+  b.onclick=()=>{wearItem=[w[0],w[1]];$$("#wearRow .btn").forEach(x=>x.classList.toggle("sel",x===b));wearGen(true);};
+  $("#wearRow").appendChild(b);
+});
+$("#whoRow").addEventListener("click",e=>{
+  const b=e.target.closest("[data-who]");if(!b)return;
+  who=b.dataset.who;$$("#whoRow .btn").forEach(x=>x.classList.toggle("sel",x===b));wearGen(true);
+});
+function wearGen(sayIt){
+  const art=wearItem[1]==="pair"?"a pair of "+color:"a "+color;
+  const s=who+" is wearing "+art+" "+wearItem[0]+".";
+  const el=$("#wearSentence");el.textContent=s+" 🔊";el.dataset.say=s;
+  if(sayIt){speak(s);addStars(5);}
+}
+wearGen(false);
+
+/* stage 4 commands */
+const CMD_ITEMS=[["cap","🧢"],["coat","🧥"],["glasses","👓"],["ring","💍"],["hat","🎩"]];
+const worn=new Set();
+function renderWorn(){
+  const box=$("#wornBox");
+  box.innerHTML=worn.size?[...worn].map(w=>"<span>"+w+"</span>").join("")
+    :'<span style="background:#f1f5f9;border-color:var(--line);color:var(--muted)">還沒穿上任何東西</span>';
+  $("#avatar").textContent=worn.has("🧢 cap")||worn.has("🎩 hat")?"🧢🧍":worn.has("👓 glasses")?"🧍👓":"🧍";
+}
+CMD_ITEMS.forEach(it=>{
+  const b=document.createElement("button");b.className="btn ghost";
+  b.textContent=it[1]+" "+it[0];
+  b.onclick=()=>{
+    const key=it[1]+" "+it[0];let s;
+    if(worn.has(key)){worn.delete(key);s="Take off your "+it[0]+".";b.classList.remove("sel");}
+    else{worn.add(key);s="Put on your "+it[0]+".";b.classList.add("sel");addStars(10);}
+    renderWorn();
+    const el=$("#cmdSentence");el.textContent=s+" 🔊";el.dataset.say=s;speak(s);
+    if(worn.size>=3)addBadge();
+  };
+  $("#cmdRow").appendChild(b);
+});
+renderWorn();
+
+/* stage 5 dialogues */
+const CHATS=[
+ {name:"👗 派對穿搭",lines:[
+   ["a","What are you wearing tonight?","你今晚穿什麼？"],
+   ["b","I'm wearing a blue dress and a ring.","我穿藍色洋裝，戴戒指。"],
+   ["a","You look great! Put on your coat, it's cold.","很好看！穿上外套，外面冷。"],
+   ["b","OK. I'll take off my hat inside.","好，我進去會脫帽子。"]]},
+ {name:"👟 買鞋子",lines:[
+   ["a","What are you looking for?","你在找什麼？"],
+   ["b","I'm looking for a pair of white shoes.","我在找一雙白鞋。"],
+   ["a","Try these on. They are on sale.","試穿這雙，正在特價。"],
+   ["b","Perfect! I'll take them.","太完美了，我買了！"]]},
+ {name:"🧢 上學穿搭",lines:[
+   ["a","What is Ben wearing today?","Ben 今天穿什麼？"],
+   ["b","He is wearing a T-shirt and jeans.","他穿 T 恤和牛仔褲。"],
+   ["a","Take off your cap in class, Ben.","Ben，上課脫帽子。"],
+   ["b","Sorry! I'll put it in my bag.","抱歉！我放進書包。"]]}
+];
+let chatI=0;
+CHATS.forEach((c,i)=>{
+  const t=document.createElement("button");t.className="btn ghost"+(i===0?" sel":"");t.textContent=c.name;
+  t.onclick=()=>{chatI=i;$$("#chatTabs .btn").forEach((x,k)=>x.classList.toggle("sel",k===i));renderChat();};
+  $("#chatTabs").appendChild(t);
+  const div=document.createElement("div");div.className="chat";div.id="chat"+i;
+  div.innerHTML=c.lines.map(l=>
+    `<div class="bubble ${l[0]} say" data-say="${l[1]}">${l[1]}<span class="zh">${l[2]}</span></div>`).join("");
+  $("#chatBox").appendChild(div);
+});
+function renderChat(){CHATS.forEach((c,i)=>$("#chat"+i).classList.toggle("show",i===chatI));}
+renderChat();
+$("#chatPlayAll").onclick=()=>speak(CHATS[chatI].lines.map(l=>l[1]).join(" "));
+
+/* stage 6 cheat sheet */
+function cheat(boxId,items){
+  items.forEach(t=>{
+    const b=document.createElement("button");b.className="item say";b.dataset.say=t;b.textContent="🔊 "+t;
+    document.getElementById(boxId).appendChild(b);
+  });
+}
+cheat("cheatClothes",["dress","cap","shirt","belt","tie","T-shirt","hat","coat","skirt","ring"]);
+cheat("cheatPair",["a pair of jeans","a pair of pants","a pair of shoes","a pair of socks","a pair of shorts","a pair of glasses"]);
+cheat("cheatSent",["What is she wearing?","She is wearing a red dress.","Put on your cap.","Take off your coat.","I'm looking for a blue shirt."]);
+
+/* stage 7 runway */
+const RUN=[
+ {cmd:"Put on a cap.",opts:["🧢 cap","👓 glasses","💍 ring"],a:"🧢 cap"},
+ {cmd:"Put on a pair of shoes.",opts:["🧦 socks","👟 shoes","👖 jeans"],a:"👟 shoes"},
+ {cmd:"Take off the cap.",opts:["🧥 coat","🎩 hat","🧢 cap"],a:"🧢 cap"},
+ {cmd:"Put on glasses.",opts:["👓 glasses","👔 tie","🩱 skirt"],a:"👓 glasses"}
+];
+let runI=0;
+function renderRun(){
+  const steps=$("#runSteps");steps.innerHTML="";
+  RUN.forEach((r,i)=>{
+    const s=document.createElement("span");
+    s.className="step"+(i<runI?" done":i===runI?" now":"");
+    s.textContent=i<runI?"✓":i+1;steps.appendChild(s);
+  });
+  const box=$("#runOpts");box.innerHTML="";
+  if(runI>=RUN.length){
+    $("#runCmd").textContent="🌟 伸展台完成！You look amazing! 🔊";
+    $("#runCmd").dataset.say="You look amazing!";
+    $("#fb7").textContent="🎉 四步全對，+徽章！";addBadge();speak("You look amazing!");return;
+  }
+  const el=$("#runCmd");el.textContent=RUN[runI].cmd+" 🔊";el.dataset.say=RUN[runI].cmd;
+  RUN[runI].opts.forEach(op=>{
+    const b=document.createElement("button");b.className="opt";b.textContent=op;
+    b.onclick=()=>{
+      if(op===RUN[runI].a){
+        b.classList.add("right");addStars(30,b);speak(RUN[runI].cmd);
+        $("#fb7").textContent="✅ 正確！下一步…";runI++;setTimeout(renderRun,900);
+      }else{
+        b.classList.add("wrong");$("#fb7").textContent="❌ 再聽一次指令。";
+        setTimeout(()=>b.classList.remove("wrong"),600);
+      }
+    };
+    box.appendChild(b);
+  });
+}
+renderRun();
+
+/* stage 8 quiz + certificate */
+const QUIZ8=[
+ {q:"She is wearing a red ___.",opts:["dress","shoe"],a:"dress",say:"She is wearing a red dress."},
+ {q:"It's hot. ___ your coat.",opts:["Take off","Put on"],a:"Take off",say:"Take off your coat."},
+ {q:"I'll take a pair of ___.",opts:["glasses","ring"],a:"glasses",say:"I'll take a pair of glasses."}
+];
+let quizRight=0;
+QUIZ8.forEach(it=>{
+  const card=document.createElement("div");card.className="panel";card.style.margin="12px auto";
+  card.innerHTML='<div class="big">'+it.q+"</div>";
+  it.opts.forEach(op=>{
+    const b=document.createElement("button");b.className="opt";b.textContent=op;
+    b.onclick=()=>{
+      if(op===it.a){
+        b.classList.add("right");[...card.querySelectorAll(".opt")].forEach(x=>x.disabled=true);
+        addStars(40,b);speak(it.say);quizRight++;
+        $("#fb8").textContent="✅ 答對 "+quizRight+" / 3";
+        if(quizRight===3){
+          addBadge();$("#cert").classList.add("show");
+          $("#certText").textContent="Mission 03 完成！⭐ 星星 "+stars+"　🏅 徽章 "+badges+" / 5";
+          speak("Mission accomplished!");
+        }
+      }else{
+        b.classList.add("wrong");$("#fb8").textContent="❌ 再想想看！";
+        setTimeout(()=>b.classList.remove("wrong"),600);
+      }
+    };
+    card.appendChild(b);
+  });
+  $("#quiz8").appendChild(card);
+});
+$("#replayBtn").onclick=()=>location.reload();
+
+go(0);
+</script>
+</body>
+</html>
