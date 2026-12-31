@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>時光文法手帳 | Unit 6 完整攻略</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Serif TC, Patrick Hand, Noto Sans TC -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&family=Patrick+Hand&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serifTC: ['"Noto Serif TC"', 'serif'],
+                        sansTC: ['"Noto Sans TC"', 'sans-serif'],
+                        hand: ['"Patrick Hand"', '"Noto Serif TC"', 'cursive'],
+                    },
+                    colors: {
+                        paper: '#f7f1e3',
+                        paperDark: '#ebe0c9',
+                        woodDark: '#4a3525',
+                        woodLight: '#6e4f37',
+                        ink: '#3a2e25',
+                        stampRed: '#b83227',
+                        correctGreen: '#2d6a4f',
+                        highlighterYellow: 'rgba(255, 235, 107, 0.65)',
+                        highlighterPink: 'rgba(255, 184, 198, 0.55)',
+                        highlighterBlue: 'rgba(165, 216, 255, 0.55)',
+                        highlighterGreen: 'rgba(178, 242, 187, 0.6)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* 溫暖木質桌面背景 */
+        body {
+            background-color: #5c4028;
+            background-image: 
+                repeating-linear-gradient(90deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 2px, transparent 2px, transparent 40px),
+                repeating-linear-gradient(0deg, rgba(0,0,0,0.08) 0px, rgba(0,0,0,0.08) 1px, transparent 1px, transparent 120px),
+                radial-gradient(ellipse at center, #785438 0%, #3d2817 100%);
+            background-attachment: fixed;
+            color: #3a2e25;
+            font-family: "Noto Sans TC", sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* 手帳紙張紋理：方格紙 */
+        .bg-grid-paper {
+            background-color: #f8f2e4;
+            background-image: 
+                linear-gradient(rgba(139, 115, 85, 0.14) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(139, 115, 85, 0.14) 1px, transparent 1px);
+            background-size: 24px 24px;
+            box-shadow: inset 0 0 40px rgba(139, 115, 85, 0.12), 0 12px 30px rgba(0,0,0,0.35);
+        }
+
+        /* 手帳紙張紋理：橫線紙 */
+        .bg-lined-paper {
+            background-color: #faf5e8;
+            background-image: repeating-linear-gradient(
+                transparent,
+                transparent 31px,
+                rgba(139, 115, 85, 0.22) 31px,
+                rgba(139, 115, 85, 0.22) 32px
+            );
+        }
+
+        /* 紙膠帶 Washi Tape */
+        .washi-tape {
+            position: absolute;
+            height: 26px;
+            background: rgba(215, 198, 165, 0.78);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.12);
+            backdrop-filter: blur(1px);
+            z-index: 10;
+            border-left: 2px dotted rgba(255,255,255,0.6);
+            border-right: 2px dotted rgba(255,255,255,0.6);
+        }
+        .washi-floral {
+            background-color: rgba(226, 212, 183, 0.85);
+            background-image: radial-gradient(#8a9a5b 2px, transparent 2px), radial-gradient(#c27b66 1.5px, transparent 1.5px);
+            background-size: 16px 16px;
+            background-position: 0 0, 8px 8px;
+        }
+        .washi-blue {
+            background-color: rgba(168, 198, 214, 0.78);
+            background-image: repeating-linear-gradient(45deg, transparent, transparent 6px, rgba(255,255,255,0.3) 6px, rgba(255,255,255,0.3) 12px);
+        }
+        .washi-green {
+            background-color: rgba(173, 199, 166, 0.78);
+            background-image: repeating-linear-gradient(-45deg, transparent, transparent 5px, rgba(255,255,255,0.25) 5px, rgba(255,255,255,0.25) 10px);
+        }
+        .washi-pink {
+            background-color: rgba(235, 186, 185, 0.78);
+        }
+        .washi-black {
+            background-color: rgba(45, 40, 38, 0.9);
+            color: #f8f2e4;
+            border: none;
+        }
+
+        /* 拍立得相框 */
+        .polaroid {
+            background: #ffffff;
+            padding: 12px 12px 28px 12px;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.18), 0 1px 3px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .polaroid:hover {
+            transform: translateY(-4px) rotate(0deg) !important;
+            box-shadow: 0 12px 24px rgba(0,0,0,0.24);
+        }
+
+        /* 便條紙效果 */
+        .sticky-note {
+            box-shadow: 2px 5px 12px rgba(0,0,0,0.14);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .sticky-note:hover {
+            transform: translateY(-3px) scale(1.02) !important;
+            box-shadow: 4px 10px 20px rgba(0,0,0,0.2);
+        }
+
+        /* 印章效果 */
+        .stamp {
+            border: 3px solid #b83227;
+            color: #b83227;
+            text-transform: uppercase;
+            font-weight: 900;
+            letter-spacing: 2px;
+            transform: rotate(-12deg);
+            box-shadow: inset 0 0 0 2px #b83227;
+            opacity: 0.88;
+        }
+
+        /* 螢光筆劃線 */
+        .hl-yellow { background: linear-gradient(180deg, transparent 50%, rgba(255, 232, 102, 0.75) 50%); padding: 0 4px; }
+        .hl-pink { background: linear-gradient(180deg, transparent 50%, rgba(255, 182, 193, 0.65) 50%); padding: 0 4px; }
+        .hl-green { background: linear-gradient(180deg, transparent 50%, rgba(163, 228, 179, 0.75) 50%); padding: 0 4px; }
+        .hl-blue { background: linear-gradient(180deg, transparent 50%, rgba(165, 216, 255, 0.7) 50%); padding: 0 4px; }
+
+        /* 切割墊背景（微縮膠卷頁） */
+        .bg-cutting-mat {
+            background-color: #215743;
+            background-image: 
+                linear-gradient(rgba(255,255,255,0.18) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.18) 1px, transparent 1px),
+                linear-gradient(rgba(255,255,255,0.08) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.08) 1px, transparent 1px);
+            background-size: 60px 60px, 60px 60px, 12px 12px, 12px 12px;
+        }
+
+        /* 軟木板背景 */
+        .bg-cork {
+            background-color: #b88b5a;
+            background-image: radial-gradient(rgba(82, 53, 24, 0.25) 1px, transparent 1px), radial-gradient(rgba(255, 232, 200, 0.2) 1px, transparent 1px);
+            background-size: 14px 14px;
+            background-position: 0 0, 7px 7px;
+        }
+
+        /* 分頁切換動畫 */
+        .tab-panel {
+            display: none;
+            animation: fadeInPage 0.35s ease forwards;
+        }
+        .tab-panel.active {
+            display: block;
+        }
+        @keyframes fadeInPage {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 手帳書籤標籤樣式 */
+        .nav-tab {
+            transition: all 0.2s ease;
+        }
+        .nav-tab.active {
+            background-color: #f8f2e4;
+            color: #3a2e25;
+            font-weight: 700;
+            transform: translateY(-2px);
+            box-shadow: 0 -3px 8px rgba(0,0,0,0.15);
+            border-bottom: 3px solid #b83227;
+        }
+
+        /* 紅筆刪除線動畫 */
+        .strike-red {
+            position: relative;
+            display: inline-block;
+        }
+        .strike-red::after {
+            content: "";
+            position: absolute;
+            left: -4px;
+            right: -4px;
+            top: 50%;
+            height: 3px;
+            background-color: #c0392b;
+            transform: rotate(-4deg);
+            border-radius: 2px;
+        }
+        
+        /* 紅筆圈選 */
+        .circle-red {
+            border: 3px solid #c0392b;
+            border-radius: 50% 45% 55% 48% / 48% 55% 45% 52%;
+            padding: 2px 10px;
+            color: #c0392b;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body class="min-h-screen py-4 px-2 sm:py-8 sm:px-6 flex flex-col items-center">
+
+    <!-- 手帳本外殼容器 -->
+    <div class="w-full max-w-5xl mx-auto">
+        
+        <!-- 頂部手帳索引標籤列 (Tabs) -->
+        <nav class="flex flex-wrap items-end gap-1.5 sm:gap-2 px-2 sm:px-6 mb-0 relative z-20" aria-label="手帳章節導覽">
+            <button onclick="switchTab('cover')" id="tab-cover" class="nav-tab active bg-[#e8dcc4] text-[#5c4838] px-3 py-2 sm:px-4 sm:py-2.5 rounded-t-xl text-xs sm:text-sm font-medium border border-[#c7b393] border-b-0">
+                📖 封面與地圖
+            </button>
+            <button onclick="switchTab('ch1')" id="tab-ch1" class="nav-tab bg-[#f2e29f] text-[#5c4838] px-3 py-2 sm:px-4 sm:py-2.5 rounded-t-xl text-xs sm:text-sm font-medium border border-[#d6c276] border-b-0">
+                🔮 Ch.1 遇見未來
+            </button>
+            <button onclick="switchTab('ch2')" id="tab-ch2" class="nav-tab bg-[#f5c7cb] text-[#5c4838] px-3 py-2 sm:px-4 sm:py-2.5 rounded-t-xl text-xs sm:text-sm font-medium border border-[#d9a5aa] border-b-0">
+                🧤 Ch.2 穿搭量詞
+            </button>
+            <button onclick="switchTab('ch3')" id="tab-ch3" class="nav-tab bg-[#b7ddf2] text-[#324a5e] px-3 py-2 sm:px-4 sm:py-2.5 rounded-t-xl text-xs sm:text-sm font-medium border border-[#8fbcd6] border-b-0">
+                💰 Ch.3 花費動詞
+            </button>
+            <button onclick="switchTab('cheatsheet')" id="tab-cheatsheet" class="nav-tab bg-[#b8dbc0] text-[#284730] px-3 py-2 sm:px-4 sm:py-2.5 rounded-t-xl text-xs sm:text-sm font-medium border border-[#8eb897] border-b-0">
+                🎞️ 精華膠卷 &amp; 陷阱
+            </button>
+            <button onclick="switchTab('quiz')" id="tab-quiz" class="nav-tab bg-[#e6c2a5] text-[#4f321d] px-3 py-2 sm:px-4 sm:py-2.5 rounded-t-xl text-xs sm:text-sm font-medium border border-[#c79d7b] border-b-0">
+                ✍️ 終極試煉測驗
+            </button>
+        </nav>
+
+        <!-- 手帳本主體 -->
+        <main class="bg-grid-paper rounded-2xl rounded-tl-none border-[6px] sm:border-[10px] border-[#6b4930] shadow-2xl relative overflow-hidden min-h-[680px]">
+            
+            <!-- 裝訂線視覺效果 (僅在桌面版顯示) -->
+            <div class="hidden md:block absolute left-3 top-0 bottom-0 w-4 border-r-2 border-dashed border-[#bfa786]/60 pointer-events-none z-10"></div>
+
+            <!-- 頁面內容區域 -->
+            <div class="p-4 sm:p-8 md:pl-12 relative z-0">
+
+                <!-- ========================================== -->
+                <!-- 頁面 1：封面與文法地圖 (Cover & Map)        -->
+                <!-- ========================================== -->
+                <section id="panel-cover" class="tab-panel active">
+                    <!-- 封面拍立得區 -->
+                    <div class="relative bg-[#efe5ce] rounded-xl p-6 sm:p-10 mb-8 border border-[#d6c5a3] shadow-inner text-center overflow-hidden">
+                        <div class="washi-tape washi-floral w-28 -top-2 left-8 -rotate-12"></div>
+                        <div class="washi-tape washi-floral w-28 -bottom-2 right-10 rotate-6"></div>
+                        
+                        <!-- 拍立得插圖 (純 SVG) -->
+                        <div class="polaroid inline-block -rotate-2 mb-6 max-w-[260px] mx-auto">
+                            <div class="bg-[#5c4028] rounded p-4 flex items-center justify-center gap-4">
+                                <!-- 毛衣 SVG -->
+                                <svg class="w-20 h-20 text-[#f3e5cc]" viewBox="0 0 64 64" fill="currentColor">
+                                    <path d="M18 10h28l10 14-8 8-6-6v28H22V26l-6 6-8-8 10-14z" stroke="#d9c3a0" stroke-width="2"/>
+                                    <path d="M24 10c2 6 14 6 16 0" fill="none" stroke="#8a6240" stroke-width="2.5"/>
+                                    <path d="M26 26v24M38 26v24M32 22v30" fill="none" stroke="#d9c3a0" stroke-width="1.5" stroke-dasharray="4 3"/>
+                                </svg>
+                                <!-- 手套 SVG -->
+                                <svg class="w-16 h-16 text-[#ebd8bc]" viewBox="0 0 64 64" fill="currentColor">
+                                    <path d="M20 50V30c0-4 2-6 5-6s4 2 4 4v-8c0-3 2-5 4.5-5S38 17 38 20v12c1-2 3-4 5.5-3.5S47 32 45 36l-4 14H20z" stroke="#b57a55" stroke-width="2"/>
+                                    <path d="M20 44h21" stroke="#b57a55" stroke-width="3" stroke-dasharray="3 2"/>
+                                </svg>
+                            </div>
+                            <p class="font-hand text-gray-500 text-sm mt-2">Winter Memories · Unit 6</p>
+                        </div>
+
+                        <h1 class="font-serifTC text-2xl sm:text-4xl font-black text-[#3a2e25] tracking-wider mb-3">
+                            時光文法手帳 <span class="text-[#b83227] font-hand font-normal">| Unit 6</span> 完整攻略
+                        </h1>
+                        <p class="text-sm sm:text-lg text-[#5c4838] font-medium tracking-widest border-t border-b border-[#c9b798] inline-block py-1.5 px-4">
+                            未來式魔法 × 購物花費動詞 × 隨堂實戰解密
+                        </p>
+                    </div>
+
+                    <!-- 文法地圖 (Unit 6 Map) -->
+                    <div class="mt-6">
+                        <h2 class="font-serifTC text-xl sm:text-2xl font-bold text-center mb-6 flex items-center justify-center gap-2">
+                            <span>🗺️</span> 這一課的文法地圖 <span class="font-hand text-lg text-[#7a634b]">(Unit 6 Map)</span>
+                        </h2>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 px-2">
+                            <!-- 便條紙 1 -->
+                            <button onclick="switchTab('ch1')" class="sticky-note bg-[#fcf1a4] p-5 rounded-sm text-left -rotate-2 relative border-t-4 border-[#e5d56e]">
+                                <div class="w-3 h-3 rounded-full bg-[#b83227] absolute top-2 right-2 shadow-sm"></div>
+                                <span class="font-hand text-lg font-bold text-[#756213] block mb-1">Chapter 1:</span>
+                                <h3 class="font-serifTC text-xl font-bold text-[#3a2e25] mb-2">遇見未來</h3>
+                                <p class="text-sm text-[#574919] leading-relaxed">時間標籤、will 與 be going to 的魔法對決，還有 3 大隱藏彩蛋。</p>
+                                <span class="inline-block mt-3 text-xs font-bold text-[#8c3d0e]">點擊前往 →</span>
+                            </button>
+
+                            <!-- 便條紙 2 -->
+                            <button onclick="switchTab('ch2')" class="sticky-note bg-[#fad0d4] p-5 rounded-sm text-left rotate-1 relative border-t-4 border-[#e3a8ae]">
+                                <div class="w-3 h-3 rounded-full bg-[#2d6a4f] absolute top-2 right-2 shadow-sm"></div>
+                                <span class="font-hand text-lg font-bold text-[#7a333a] block mb-1">Chapter 2:</span>
+                                <h3 class="font-serifTC text-xl font-bold text-[#3a2e25] mb-2">穿搭量詞</h3>
+                                <p class="text-sm text-[#5c2b30] leading-relaxed">a pair of 成雙量詞陷阱，以及 put on 與 wearing 狀態差異。</p>
+                                <span class="inline-block mt-3 text-xs font-bold text-[#8c2732]">點擊前往 →</span>
+                            </button>
+
+                            <!-- 便條紙 3 -->
+                            <button onclick="switchTab('ch3')" class="sticky-note bg-[#c2e4f8] p-5 rounded-sm text-left -rotate-1 relative border-t-4 border-[#8ec3e0]">
+                                <div class="w-3 h-3 rounded-full bg-[#1d5b82] absolute top-2 right-2 shadow-sm"></div>
+                                <span class="font-hand text-lg font-bold text-[#1d5b82] block mb-1">Chapter 3:</span>
+                                <h3 class="font-serifTC text-xl font-bold text-[#3a2e25] mb-2">金錢與時間</h3>
+                                <p class="text-sm text-[#244357] leading-relaxed">四大花費動詞矩陣：cost / spend / pay / take 完全拆解。</p>
+                                <span class="inline-block mt-3 text-xs font-bold text-[#1d5b82]">點擊前往 →</span>
+                            </button>
+
+                            <!-- 便條紙 4 -->
+                            <button onclick="switchTab('quiz')" class="sticky-note bg-[#f2dfc4] p-5 rounded-sm text-left rotate-2 relative border-t-4 border-[#d1b48c]">
+                                <div class="w-3 h-3 rounded-full bg-[#4f321d] absolute top-2 right-2 shadow-sm"></div>
+                                <span class="font-hand text-lg font-bold text-[#6e4722] block mb-1">Final:</span>
+                                <h3 class="font-serifTC text-xl font-bold text-[#3a2e25] mb-2">微縮膠卷與測驗</h3>
+                                <p class="text-sm text-[#523b26] leading-relaxed">終極速查表、考點除錯卡，與 4 題隨堂實戰測驗自我檢核！</p>
+                                <span class="inline-block mt-3 text-xs font-bold text-[#b83227]">點擊挑戰 →</span>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ========================================== -->
+                <!-- 頁面 2：Chapter 1 · 遇見未來                -->
+                <!-- ========================================== -->
+                <section id="panel-ch1" class="tab-panel">
+                    <div class="text-center mb-6">
+                        <span class="font-hand text-lg text-[#b83227]">Chapter 1 · Future Tense</span>
+                        <h2 class="font-serifTC text-2xl sm:text-3xl font-black mt-1">遇見未來：時間座標與雙魔法</h2>
+                    </div>
+
+                    <!-- 未來時間座標 (Time Markers) -->
+                    <div class="mb-8 bg-white/70 rounded-xl p-5 border border-[#d6c5a3] shadow-sm">
+                        <h3 class="font-serifTC text-lg font-bold mb-1 flex items-center gap-2">
+                            <span>🔍</span> 未來時間座標 <span class="font-hand text-base text-gray-600">(Time Markers)</span>
+                        </h3>
+                        <p class="text-xs sm:text-sm text-[#6b5340] mb-4">看到這些標籤，請啟動「未來式」魔法！（點擊卡片查看例句）</p>
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                            <!-- 明天系列 -->
+                            <div onclick="toggleMarkerDetail(this)" class="cursor-pointer bg-[#d8eedb] p-3.5 rounded-lg border-l-4 border-[#4d9457] shadow-sm hover:shadow-md transition">
+                                <div class="font-bold text-sm text-[#24522a]">明天系列</div>
+                                <div class="font-hand text-base text-[#1f3b22] mt-1">tomorrow / the day after tomorrow</div>
+                                <div class="marker-detail hidden mt-2 pt-2 border-t border-[#a3d4aa] text-xs text-[#24522a]">
+                                    <p>tomorrow morning / night (明天早上/晚上)</p>
+                                    <p class="mt-1">the day after tomorrow (後天)</p>
+                                </div>
+                            </div>
+                            <!-- 這個系列 -->
+                            <div onclick="toggleMarkerDetail(this)" class="cursor-pointer bg-[#d4ecfa] p-3.5 rounded-lg border-l-4 border-[#3a86b5] shadow-sm hover:shadow-md transition">
+                                <div class="font-bold text-sm text-[#1e4b66]">這個系列</div>
+                                <div class="font-hand text-base text-[#1b3c50] mt-1">this + 時間</div>
+                                <div class="marker-detail hidden mt-2 pt-2 border-t border-[#9acbeb] text-xs text-[#1e4b66]">
+                                    <p>this afternoon (今天下午)</p>
+                                    <p class="mt-1">this evening / weekend (今晚/這週末)</p>
+                                </div>
+                            </div>
+                            <!-- 下個系列 -->
+                            <div onclick="toggleMarkerDetail(this)" class="cursor-pointer bg-[#fde2c8] p-3.5 rounded-lg border-l-4 border-[#d97d29] shadow-sm hover:shadow-md transition">
+                                <div class="font-bold text-sm text-[#703c0e]">下個系列</div>
+                                <div class="font-hand text-base text-[#5e320b] mt-1">next + 時間</div>
+                                <div class="marker-detail hidden mt-2 pt-2 border-t border-[#f2bc8a] text-xs text-[#703c0e]">
+                                    <p>next week / next month (下週/下個月)</p>
+                                    <p class="mt-1">next Tuesday (下週二)</p>
+                                </div>
+                            </div>
+                            <!-- 之後系列 -->
+                            <div onclick="toggleMarkerDetail(this)" class="cursor-pointer bg-[#e6d7f5] p-3.5 rounded-lg border-l-4 border-[#8151b0] shadow-sm hover:shadow-md transition">
+                                <div class="font-bold text-sm text-[#432361]">之後系列</div>
+                                <div class="font-hand text-base text-[#3b1f54] mt-1">in / later</div>
+                                <div class="marker-detail hidden mt-2 pt-2 border-t border-[#c4a6e3] text-xs text-[#432361]">
+                                    <p>in ten minutes (十分鐘後)</p>
+                                    <p class="mt-1">two hours later (兩小時後)</p>
+                                </div>
+                            </div>
+                            <!-- 其他 -->
+                            <div onclick="toggleMarkerDetail(this)" class="cursor-pointer bg-[#fcf1a4] p-3.5 rounded-lg border-l-4 border-[#c9b020] shadow-sm hover:shadow-md transition">
+                                <div class="font-bold text-sm text-[#5c5009]">其他</div>
+                                <div class="font-hand text-base text-[#4d4206] mt-1">tonight / in the future</div>
+                                <div class="marker-detail hidden mt-2 pt-2 border-t border-[#e0cf65] text-xs text-[#5c5009]">
+                                    <p>tonight (今晚)</p>
+                                    <p class="mt-1">in the future (在未來)</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 水晶球魔法 (will) vs. 行事曆魔法 (be going to) -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                        <!-- will -->
+                        <div class="bg-[#fffdf7] rounded-xl p-6 border-2 border-[#a88bc9] shadow-md relative">
+                            <div class="washi-tape washi-blue w-24 -top-3 left-1/2 -translate-x-1/2"></div>
+                            <div class="flex items-center gap-3 mb-3">
+                                <span class="text-4xl">🔮</span>
+                                <div>
+                                    <h3 class="font-serifTC text-xl font-bold text-[#4a3269]">水晶球魔法 (will)</h3>
+                                    <p class="text-xs text-gray-500">未來充滿不可預測性</p>
+                                </div>
+                            </div>
+                            <div class="bg-[#f3eefc] p-3 rounded-lg mb-4 text-center font-hand text-lg font-bold text-[#3d255e]">
+                                主詞 + <span class="hl-yellow">will / won't</span> + V (原形動詞)
+                            </div>
+                            <p class="text-sm mb-3"><strong>特點：</strong>單純預測 (Simple prediction)、臨時起意的決定、意願與承諾。</p>
+                            <ul class="text-sm space-y-1.5 bg-gray-50 p-3 rounded border border-gray-200 mb-3 font-hand text-[16px]">
+                                <li><span class="text-gray-500 font-sansTC text-xs">肯定：</span>I will wear a sweater tomorrow.</li>
+                                <li><span class="text-gray-500 font-sansTC text-xs">否定：</span>He won't (will not) go to the party.</li>
+                                <li><span class="text-gray-500 font-sansTC text-xs">問句：</span>Will you go camping this week?<br>— Yes, I will. / No, I won't.</li>
+                            </ul>
+                            <div class="bg-[#fdf29c] p-2.5 rounded text-xs sm:text-sm font-medium text-[#4f4607]">
+                                💡 焦點：will 後方動詞<strong>絕對不加 s 或 ed</strong>！簡答只留 will/won't，不加原形動詞！
+                            </div>
+                        </div>
+
+                        <!-- be going to -->
+                        <div class="bg-[#fffdf7] rounded-xl p-6 border-2 border-[#d98471] shadow-md relative">
+                            <div class="washi-tape washi-pink w-24 -top-3 left-1/2 -translate-x-1/2"></div>
+                            <div class="flex items-center gap-3 mb-3">
+                                <span class="text-4xl">📅</span>
+                                <div>
+                                    <h3 class="font-serifTC text-xl font-bold text-[#8a3a29]">行事曆魔法 (be going to)</h3>
+                                    <p class="text-xs text-gray-500">已經寫在行事曆上的計畫</p>
+                                </div>
+                            </div>
+                            <div class="bg-[#fceee8] p-3 rounded-lg mb-4 text-center font-hand text-lg font-bold text-[#7a2e1d]">
+                                主詞 + <span class="hl-green">be (am/is/are) going to</span> + V (原形動詞)
+                            </div>
+                            <p class="text-sm mb-3"><strong>特點：</strong>已預定的計畫 (Planned action)、有跡象的強烈預測。</p>
+                            <ul class="text-sm space-y-1.5 bg-gray-50 p-3 rounded border border-gray-200 mb-3 font-hand text-[16px]">
+                                <li><span class="text-gray-500 font-sansTC text-xs">肯定：</span>I am going to buy gloves for my grandpa.</li>
+                                <li><span class="text-gray-500 font-sansTC text-xs">否定：</span>They aren't going to shop tomorrow.</li>
+                                <li><span class="text-gray-500 font-sansTC text-xs">問句：</span>What is Pam going to do this weekend?</li>
+                            </ul>
+                            <div class="bg-[#e3f5b0] p-2.5 rounded text-xs sm:text-sm font-medium text-[#2f4506]">
+                                💡 焦點：be 動詞必須跟著主詞變化 (I am / he is / they are)！
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 怎麼選？對比情境 -->
+                    <div class="bg-[#f5ebd4] rounded-xl p-5 border border-[#d1be97] mb-8">
+                        <h3 class="font-serifTC text-lg font-bold text-center mb-4">⚖️ 怎麼選？will vs. be going to</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                            <div class="bg-white/80 p-4 rounded-lg border-l-4 border-[#6c5ce7]">
+                                <p class="font-bold text-[#4a3269] mb-1">🔮 水晶球 will（單純預測 / 臨時決定）</p>
+                                <p class="font-hand text-base">It <span class="hl-yellow">will</span> rain tomorrow. <span class="font-sansTC text-xs text-gray-500">[預測明天會下雨]</span></p>
+                                <p class="font-hand text-base mt-1">I<span class="hl-yellow">'ll</span> take two pairs. <span class="font-sansTC text-xs text-gray-500">[結帳當下臨時決定]</span></p>
+                            </div>
+                            <div class="bg-white/80 p-4 rounded-lg border-l-4 border-[#d98471]">
+                                <p class="font-bold text-[#8a3a29] mb-1">📅 行事曆 be going to（強烈跡象 / 已計畫好）</p>
+                                <p class="font-hand text-base">Look! It's <span class="hl-pink">going to</span> rain. <span class="font-sansTC text-xs text-gray-500">[烏雲密布、快下雨了]</span></p>
+                                <p class="font-hand text-base mt-1">I'm <span class="hl-pink">going to</span> buy gloves. <span class="font-sansTC text-xs text-gray-500">[早有打算、已排定]</span></p>
+                            </div>
+                        </div>
+                        <p class="text-xs text-center mt-3 bg-[#e8dcc2] py-1.5 px-3 rounded-full inline-block w-full">
+                            💡 <strong>縮寫提醒：</strong>口說常用縮寫 (I'll, you'll, she'll)；<strong>won't</strong> 是唯一不規則的否定縮寫。
+                        </p>
+                    </div>
+
+                    <!-- 時空特例篇：3 大隱藏彩蛋 (軟木板區) -->
+                    <div class="bg-cork rounded-xl p-6 shadow-inner border-4 border-[#8c643b]">
+                        <h3 class="font-serifTC text-xl font-bold text-center text-[#3a2e25] bg-[#f8f2e4] inline-block px-5 py-1.5 rounded-sm shadow mb-6 mx-auto block w-fit">
+                            ✨ 時空特例篇：未來式的 3 大隱藏彩蛋
+                        </h3>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <!-- 陷阱 1 -->
+                            <div class="polaroid -rotate-2">
+                                <div class="bg-[#f0ece1] h-28 flex items-center justify-center text-5xl rounded-sm">🎩🪄</div>
+                                <div class="mt-3">
+                                    <span class="bg-[#e8ccb8] text-xs font-bold px-2 py-0.5 rounded">陷阱 1：未來存在式</span>
+                                    <p class="text-xs text-[#3a2e25] mt-2 leading-relaxed"><strong>There will be</strong> (絕對不能用 have/has！動詞必須是 be)</p>
+                                    <p class="font-hand text-sm text-[#1e4b66] mt-2 bg-gray-100 p-1.5 rounded">例：<span class="underline">There will be</span> a show next week.</p>
+                                </div>
+                            </div>
+                            <!-- 陷阱 2 -->
+                            <div class="polaroid rotate-1">
+                                <div class="bg-[#e6f0ed] h-28 flex items-center justify-center text-5xl rounded-sm">✈️🎫</div>
+                                <div class="mt-3">
+                                    <span class="bg-[#e8ccb8] text-xs font-bold px-2 py-0.5 rounded">陷阱 2：進行代未來</span>
+                                    <p class="text-xs text-[#3a2e25] mt-2 leading-relaxed">來去動詞 (go/leave) 可用 <strong>is/are + V-ing</strong> 表達未來。</p>
+                                    <p class="font-hand text-sm text-[#8a3a29] mt-2 bg-gray-100 p-1.5 rounded">例：My aunt <span class="hl-pink">is leaving</span> Taiwan next month.</p>
+                                </div>
+                            </div>
+                            <!-- 陷阱 3 -->
+                            <div class="polaroid -rotate-1">
+                                <div class="bg-[#f5f0e1] h-28 flex items-center justify-center text-5xl rounded-sm">🔒🔑</div>
+                                <div class="mt-3">
+                                    <span class="bg-[#e8ccb8] text-xs font-bold px-2 py-0.5 rounded">陷阱 3：現在代未來</span>
+                                    <p class="text-xs text-[#3a2e25] mt-2 leading-relaxed">條件/時間子句用<strong>現在式</strong>代替未來式。</p>
+                                    <p class="font-hand text-sm text-[#2d6a4f] mt-2 bg-gray-100 p-1.5 rounded">例：He will call you when he <span class="hl-green">gets</span> home.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ========================================== -->
+                <!-- 頁面 3：Chapter 2 · 穿搭量詞與狀態          -->
+                <!-- ========================================== -->
+                <section id="panel-ch2" class="tab-panel">
+                    <div class="text-center mb-6">
+                        <span class="font-hand text-lg text-[#b83227]">Chapter 2 · Pairs &amp; Wearing</span>
+                        <h2 class="font-serifTC text-2xl sm:text-3xl font-black mt-1">穿搭量詞與狀態</h2>
+                    </div>
+
+                    <div class="bg-lined-paper rounded-xl p-6 sm:p-8 border border-[#d6c5a3] shadow-sm relative">
+                        <div class="washi-tape washi-green w-32 -top-3 right-12 rotate-3"></div>
+
+                        <!-- 成雙量詞互動區 -->
+                        <div class="mb-8">
+                            <h3 class="font-serifTC text-xl font-bold mb-2">
+                                成雙量詞：<span class="hl-yellow font-hand text-2xl">a pair of / two pairs of + 複數名詞</span>
+                            </h3>
+                            <p class="text-sm text-[#6b5340] mb-4">點擊下方單字按鈕，看看搭配效果與中文（褲類也算一雙/一件！）：</p>
+
+                            <div class="flex flex-wrap gap-2 mb-4" id="pair-buttons">
+                                <button onclick="selectPairWord('gloves', '手套', '🧤')" class="pair-btn bg-white border-2 border-[#c7b393] px-4 py-2 rounded-full font-hand text-lg hover:bg-[#fcf1a4] transition shadow-sm">gloves</button>
+                                <button onclick="selectPairWord('shoes', '鞋子', '👟')" class="pair-btn bg-white border-2 border-[#c7b393] px-4 py-2 rounded-full font-hand text-lg hover:bg-[#fcf1a4] transition shadow-sm">shoes</button>
+                                <button onclick="selectPairWord('socks', '襪子', '🧦')" class="pair-btn bg-white border-2 border-[#c7b393] px-4 py-2 rounded-full font-hand text-lg hover:bg-[#fcf1a4] transition shadow-sm">socks</button>
+                                <button onclick="selectPairWord('glasses', '眼鏡', '👓')" class="pair-btn bg-white border-2 border-[#c7b393] px-4 py-2 rounded-full font-hand text-lg hover:bg-[#fcf1a4] transition shadow-sm">glasses</button>
+                                <button onclick="selectPairWord('pants', '長褲', '👖')" class="pair-btn bg-white border-2 border-[#c7b393] px-4 py-2 rounded-full font-hand text-lg hover:bg-[#fcf1a4] transition shadow-sm">pants</button>
+                                <button onclick="selectPairWord('jeans', '牛仔褲', '👖')" class="pair-btn bg-white border-2 border-[#c7b393] px-4 py-2 rounded-full font-hand text-lg hover:bg-[#fcf1a4] transition shadow-sm">jeans</button>
+                                <button onclick="selectPairWord('shorts', '短褲', '🩳')" class="pair-btn bg-white border-2 border-[#c7b393] px-4 py-2 rounded-full font-hand text-lg hover:bg-[#fcf1a4] transition shadow-sm">shorts</button>
+                            </div>
+
+                            <!-- 動態展示框 -->
+                            <div id="pair-display" class="bg-[#efe5ce] rounded-xl p-5 border-2 border-dashed border-[#b8a382] flex flex-col sm:flex-row items-center justify-between gap-4">
+                                <div class="flex items-center gap-4">
+                                    <span id="pair-emoji" class="text-5xl">🧤</span>
+                                    <div>
+                                        <p class="font-hand text-2xl font-bold text-[#3a2e25]">a pair of <span id="pair-word" class="text-[#b83227]">gloves</span></p>
+                                        <p class="text-sm text-[#5c4838]">一雙/一副/一件 <span id="pair-zh">手套</span></p>
+                                    </div>
+                                </div>
+                                <div class="text-right font-hand text-lg text-[#5c4838]">
+                                    two pairs of <span id="pair-word-2" class="text-[#2d6a4f] font-bold">gloves</span>
+                                </div>
+                            </div>
+
+                            <!-- 陷阱區 -->
+                            <div class="mt-4 bg-[#f5e1db] p-3 rounded-lg inline-flex items-center gap-3 text-sm sm:text-base font-medium">
+                                <span>💣 陷阱區：</span>
+                                <span class="text-[#c0392b] line-through">❌ a gloves</span>
+                                <span>→</span>
+                                <span class="text-[#2d6a4f] font-bold">✅ a pair of gloves</span>
+                            </div>
+                        </div>
+
+                        <!-- 穿著描述對照 -->
+                        <div class="pt-6 border-t-2 border-dashed border-[#c7b393]">
+                            <h3 class="font-serifTC text-xl font-bold mb-4">穿著描述：動作 vs. 狀態</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                                <div class="bg-[#fff8e7] p-5 rounded-xl border-2 border-[#e5d56e] shadow-sm">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <span class="font-hand text-2xl font-bold text-[#8c6812]">put on</span>
+                                        <span class="bg-[#fcf1a4] text-xs font-bold px-2.5 py-1 rounded-full">動作</span>
+                                    </div>
+                                    <p class="text-sm text-[#5c4838] mb-2">強調穿上的「動作」（瞬間發生）。</p>
+                                    <p class="font-hand text-lg bg-white p-2.5 rounded border border-[#e5d56e]">例：Put on your coat. (穿上你的外套。)</p>
+                                </div>
+                                <div class="bg-[#eef7f0] p-5 rounded-xl border-2 border-[#9ecba6] shadow-sm">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <span class="font-hand text-2xl font-bold text-[#245e31]">wearing</span>
+                                        <span class="bg-[#c2e8c9] text-xs font-bold px-2.5 py-1 rounded-full">狀態</span>
+                                    </div>
+                                    <p class="text-sm text-[#3c5942] mb-2">強調穿著的「狀態」（持續進行）。</p>
+                                    <p class="font-hand text-lg bg-white p-2.5 rounded border border-[#9ecba6]">例：She is wearing a hat. (她戴著一頂帽子。)</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ========================================== -->
+                <!-- 頁面 4：Chapter 3 · 四大花費動詞            -->
+                <!-- ========================================== -->
+                <section id="panel-ch3" class="tab-panel">
+                    <div class="text-center mb-6">
+                        <span class="font-hand text-lg text-[#b83227]">Chapter 3 · Cost / Spend / Pay / Take</span>
+                        <h2 class="font-serifTC text-2xl sm:text-3xl font-black mt-1">金錢與時間的魔法：四大花費動詞</h2>
+                    </div>
+
+                    <!-- 互動矩陣表格 -->
+                    <div class="bg-white/90 rounded-xl p-4 sm:p-6 border-2 border-[#3a2e25] shadow-md mb-8 overflow-x-auto">
+                        <p class="text-xs text-center text-[#6b5340] mb-3">👇 點擊下方任一格子，高亮檢視對應的公式與例句</p>
+                        <table class="w-full min-w-[460px] border-collapse text-center">
+                            <thead>
+                                <tr class="border-b-2 border-[#3a2e25]">
+                                    <th class="p-3 w-1/4"></th>
+                                    <th class="p-3 font-serifTC text-base sm:text-lg font-bold border-l-2 border-[#3a2e25]">
+                                        👤 主詞是：人<br><span class="font-hand text-sm font-normal">(Person)</span>
+                                    </th>
+                                    <th class="p-3 font-serifTC text-base sm:text-lg font-bold border-l-2 border-[#3a2e25]">
+                                        📦 主詞是：物/虛主詞<br><span class="font-hand text-sm font-normal">(Thing / It)</span>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="border-b-2 border-[#3a2e25]">
+                                    <th class="p-3 font-serifTC text-sm sm:text-base font-bold text-left sm:text-center">
+                                        💰 花費：金錢<br><span class="font-hand text-xs font-normal">(Money)</span>
+                                    </th>
+                                    <td onclick="highlightCostCard('person-money')" class="cursor-pointer p-4 border-l-2 border-[#3a2e25] hover:bg-[#fcf1a4]/50 transition">
+                                        <div class="font-hand text-xl sm:text-2xl font-bold text-[#1d3f82]">spend <span class="text-sm font-sansTC font-normal">(過去式: spent)</span></div>
+                                        <div class="font-hand text-xl sm:text-2xl font-bold text-[#1d3f82] mt-1">pay <span class="text-sm font-sansTC font-normal">(過去式: paid)</span></div>
+                                    </td>
+                                    <td onclick="highlightCostCard('thing-money')" class="cursor-pointer p-4 border-l-2 border-[#3a2e25] hover:bg-[#d8eedb]/60 transition">
+                                        <div class="font-hand text-xl sm:text-2xl font-bold text-[#245e31]">cost <span class="text-sm font-sansTC font-normal">(過去式: cost)</span></div>
+                                        <div class="text-xs font-bold text-[#b83227] mt-1">🚨 限定花錢！</div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th class="p-3 font-serifTC text-sm sm:text-base font-bold text-left sm:text-center">
+                                        ⏰ 花費：時間<br><span class="font-hand text-xs font-normal">(Time)</span>
+                                    </th>
+                                    <td onclick="highlightCostCard('person-time')" class="cursor-pointer p-4 border-l-2 border-[#3a2e25] hover:bg-[#fcf1a4]/50 transition">
+                                        <div class="font-hand text-xl sm:text-2xl font-bold text-[#1d3f82]">spend <span class="text-sm font-sansTC font-normal">(過去式: spent)</span></div>
+                                    </td>
+                                    <td onclick="highlightCostCard('thing-time')" class="cursor-pointer p-4 border-l-2 border-[#3a2e25] hover:bg-[#d8eedb]/60 transition">
+                                        <div class="font-hand text-xl sm:text-2xl font-bold text-[#245e31]">take <span class="text-sm font-sansTC font-normal">(過去式: took)</span></div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- 當主詞是「人」：收據與信封造型 -->
+                    <h3 class="font-serifTC text-lg font-bold mb-3 flex items-center gap-2">
+                        <span class="washi-black px-3 py-1 text-sm rounded-sm">當主詞是「人」：spend 與 pay</span>
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                        <!-- 收據 spend -->
+                        <div id="card-spend" class="bg-white p-5 rounded-sm shadow-md border-t-4 border-b-4 border-dotted border-gray-300 relative transition-all duration-300">
+                            <div class="text-center border-b border-dashed border-gray-400 pb-2 mb-3">
+                                <span class="font-serifTC font-bold text-lg tracking-widest">京商店 RECEIPT</span>
+                            </div>
+                            <p class="font-hand text-xl font-bold text-center text-[#1d3f82] mb-3">
+                                人 + spend + 錢/時間 + <span class="hl-green">on 物 / V-ing</span>
+                            </p>
+                            <div class="text-sm space-y-2 bg-gray-50 p-3 rounded font-hand text-[16px]">
+                                <p>例：She spent NT$1,000 <span class="hl-green font-bold">on</span> the sweater.</p>
+                                <p>例：I spent an hour <span class="hl-green font-bold">looking</span> for gloves.</p>
+                            </div>
+                        </div>
+
+                        <!-- 信封 pay -->
+                        <div id="card-pay" class="bg-[#fdfbf5] p-5 rounded-md shadow-md border-2 border-[#d4cbb8] relative transition-all duration-300 flex flex-col justify-center">
+                            <div class="text-center mb-3">
+                                <span class="text-3xl">✉️💵</span>
+                            </div>
+                            <p class="font-hand text-xl font-bold text-center text-[#1d3f82] mb-3">
+                                人 + pay + 錢 + <span class="hl-green">for 物</span>
+                            </p>
+                            <div class="text-sm bg-[#f2ede2] p-3 rounded font-hand text-[16px] text-center">
+                                例：She paid NT$1,000 <span class="hl-green font-bold">for</span> the sweater.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 當主詞是「物/It」：吊牌與懷錶造型 -->
+                    <h3 class="font-serifTC text-lg font-bold mb-3 flex items-center gap-2">
+                        <span class="washi-black px-3 py-1 text-sm rounded-sm">當主詞是「物 / It」：cost 與 take</span>
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- 吊牌 cost -->
+                        <div id="card-cost" class="bg-[#dcc19e] p-5 rounded-r-2xl rounded-l-sm shadow-md border-l-8 border-[#8c683e] relative transition-all duration-300">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="text-2xl">🏷️</span>
+                                <span class="font-bold text-sm text-[#4a351d]">價格吊牌</span>
+                            </div>
+                            <p class="font-hand text-xl font-bold text-[#244357] mb-3">
+                                物/It + cost + (人) + 錢
+                            </p>
+                            <div class="text-sm space-y-1.5 bg-[#f7ead7] p-3 rounded">
+                                <p class="font-hand text-[16px]">例：The sweater cost me NT$1,000.</p>
+                                <p class="text-xs text-[#b83227] font-bold">（注意：過去式還是 cost！）</p>
+                                <p class="text-xs text-gray-700 mt-1">搭配問句：<span class="font-hand text-sm font-bold">How much does it cost?</span></p>
+                            </div>
+                        </div>
+
+                        <!-- 懷錶 take -->
+                        <div id="card-take" class="bg-[#f3e8d0] p-5 rounded-xl shadow-md border-2 border-[#b09464] relative transition-all duration-300">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="text-2xl">⏱️</span>
+                                <span class="font-bold text-sm text-[#4a351d]">時光懷錶</span>
+                            </div>
+                            <p class="font-hand text-xl font-bold text-[#245e31] mb-3">
+                                It + take + (人) + 時間 + <span class="hl-green">to V</span>
+                            </p>
+                            <div class="text-sm space-y-1.5 bg-white/80 p-3 rounded">
+                                <p class="font-hand text-[16px]">例：It took them three hours <span class="hl-green font-bold">to drive</span> there.</p>
+                                <p class="text-xs text-gray-700 mt-1">搭配問句：<span class="font-hand text-sm font-bold">How long does it take...?</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ========================================== -->
+                <!-- 頁面 5：精華微縮膠卷 & 常見考點陷阱         -->
+                <!-- ========================================== -->
+                <section id="panel-cheatsheet" class="tab-panel">
+                    <!-- 切割墊風格速查表 -->
+                    <div class="bg-cutting-mat rounded-xl p-6 sm:p-8 shadow-inner mb-8 border-4 border-[#153b2c]">
+                        <h2 class="font-serifTC text-xl sm:text-2xl font-bold text-center bg-[#f5eedc] text-[#3a2e25] inline-block px-6 py-2 rounded-sm shadow mb-6 mx-auto block w-fit">
+                            🎞️ Unit 6 精華微縮膠卷 (Cheat Sheet)
+                        </h2>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- 未來式小卡 -->
+                            <div class="bg-[#faf6eb] rounded-lg p-5 shadow-lg border-t-[12px] border-[#3b5998] relative">
+                                <h3 class="font-serifTC text-lg font-bold text-center mb-3 flex items-center justify-center gap-2">
+                                    <span>⏳</span> 未來式 (Time)
+                                </h3>
+                                <div class="text-center font-medium text-sm mb-4 bg-[#eef1f7] p-3 rounded">
+                                    <p><strong>will</strong> (預測/意願)</p>
+                                    <p class="text-xs text-gray-500 my-1">vs.</p>
+                                    <p><strong>be going to</strong> (計畫/跡象)</p>
+                                </div>
+                                <div class="text-xs sm:text-sm space-y-1.5 border-t border-dashed border-gray-300 pt-3">
+                                    <p class="font-bold text-[#b83227]">❗ 3 大時空特例：</p>
+                                    <p>1. <strong>There will be</strong> (無 have)</p>
+                                    <p>2. 來去動詞 <strong>V-ing</strong> 代未來</p>
+                                    <p>3. 條件子句 (before/after) <strong>現在代未來</strong></p>
+                                </div>
+                            </div>
+
+                            <!-- 花費動詞小卡 -->
+                            <div class="bg-[#faf6eb] rounded-lg p-5 shadow-lg border-t-[12px] border-[#2d6a4f] relative">
+                                <h3 class="font-serifTC text-lg font-bold text-center mb-3 flex items-center justify-center gap-2">
+                                    <span>💳</span> 花費動詞 (Cost)
+                                </h3>
+                                <ul class="space-y-2.5 text-xs sm:text-sm font-hand text-[16px]">
+                                    <li class="bg-white p-2 rounded shadow-sm flex items-center gap-2">
+                                        <span class="bg-blue-100 text-blue-800 px-2 py-0.5 rounded font-sansTC text-xs font-bold">人</span>
+                                        + spend + ⏰/💰 <span class="hl-yellow">on / V-ing</span>
+                                    </li>
+                                    <li class="bg-white p-2 rounded shadow-sm flex items-center gap-2">
+                                        <span class="bg-blue-100 text-blue-800 px-2 py-0.5 rounded font-sansTC text-xs font-bold">人</span>
+                                        + pay + 💰 <span class="hl-yellow">for</span>
+                                    </li>
+                                    <li class="bg-white p-2 rounded shadow-sm flex items-center gap-2">
+                                        <span class="bg-green-100 text-green-800 px-2 py-0.5 rounded font-sansTC text-xs font-bold">物/It</span>
+                                        + cost + (人) + 💰 to V
+                                    </li>
+                                    <li class="bg-white p-2 rounded shadow-sm flex items-center gap-2">
+                                        <span class="bg-green-100 text-green-800 px-2 py-0.5 rounded font-sansTC text-xs font-bold">It</span>
+                                        + take + (人) + ⏰ <span class="hl-yellow">to V</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 常見考點陷阱除錯卡 -->
+                    <div class="bg-lined-paper rounded-xl p-6 sm:p-8 border border-[#d6c5a3] shadow-sm">
+                        <h3 class="font-serifTC text-xl font-bold mb-2">常見考點陷阱：別踩坑！ <span class="font-hand text-base text-gray-500">(Don't Step in the Traps!)</span></h3>
+                        <p class="text-xs text-[#6b5340] mb-5">點擊下方錯誤句子，拿出紅筆與綠筆幫它除錯！</p>
+
+                        <div class="space-y-4">
+                            <!-- 陷阱題 1 -->
+                            <div onclick="revealTrap(this)" class="cursor-pointer bg-white/80 p-4 rounded-lg border border-[#d6c5a3] hover:shadow-md transition">
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                    <div class="font-hand text-xl text-[#3a2e25]">
+                                        <span class="text-[#c0392b] font-bold mr-2">✗</span> He will <span class="trap-wrong">goes</span>.
+                                    </div>
+                                    <div class="trap-fix hidden text-sm sm:text-base font-bold text-[#2d6a4f] bg-[#e6f5ea] px-3 py-1 rounded">
+                                        ✓ He will go. <span class="font-normal text-xs">(will 後必接原形)</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 陷阱題 2 -->
+                            <div onclick="revealTrap(this)" class="cursor-pointer bg-white/80 p-4 rounded-lg border border-[#d6c5a3] hover:shadow-md transition">
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                    <div class="font-hand text-xl text-[#3a2e25]">
+                                        <span class="text-[#c0392b] font-bold mr-2">✗</span> I am going to <span class="trap-wrong">buying</span>.
+                                    </div>
+                                    <div class="trap-fix hidden text-sm sm:text-base font-bold text-[#2d6a4f] bg-[#e6f5ea] px-3 py-1 rounded">
+                                        ✓ going to buy. <span class="font-normal text-xs">(to 後接原形)</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 陷阱題 3 -->
+                            <div onclick="revealTrap(this)" class="cursor-pointer bg-white/80 p-4 rounded-lg border border-[#d6c5a3] hover:shadow-md transition">
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                    <div class="font-hand text-xl text-[#3a2e25]">
+                                        <span class="text-[#c0392b] font-bold mr-2">✗</span> <span class="trap-wrong">I</span> cost NT$500.
+                                    </div>
+                                    <div class="trap-fix hidden text-sm sm:text-base font-bold text-[#2d6a4f] bg-[#e6f5ea] px-3 py-1 rounded">
+                                        ✓ It cost me <span class="font-normal text-xs">(人不能當 cost 主詞)</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 陷阱題 4 -->
+                            <div onclick="revealTrap(this)" class="cursor-pointer bg-white/80 p-4 rounded-lg border border-[#d6c5a3] hover:shadow-md transition">
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                    <div class="font-hand text-xl text-[#3a2e25]">
+                                        <span class="text-[#c0392b] font-bold mr-2">✗</span> It takes me two hours <span class="trap-wrong">driving</span>.
+                                    </div>
+                                    <div class="trap-fix hidden text-sm sm:text-base font-bold text-[#2d6a4f] bg-[#e6f5ea] px-3 py-1 rounded">
+                                        ✓ to drive. <span class="font-normal text-xs">(take 搭配 to V)</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 陷阱題 5 -->
+                            <div onclick="revealTrap(this)" class="cursor-pointer bg-white/80 p-4 rounded-lg border border-[#d6c5a3] hover:shadow-md transition">
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                    <div class="font-hand text-xl text-[#3a2e25]">
+                                        <span class="text-[#c0392b] font-bold mr-2">✗</span> <span class="trap-wrong">a</span> gloves
+                                    </div>
+                                    <div class="trap-fix hidden text-sm sm:text-base font-bold text-[#2d6a4f] bg-[#e6f5ea] px-3 py-1 rounded">
+                                        ✓ a pair of <span class="font-normal text-xs">(手套必須成雙)</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ========================================== -->
+                <!-- 頁面 6：終極試煉測驗 (Final Trial)          -->
+                <!-- ========================================== -->
+                <section id="panel-quiz" class="tab-panel">
+                    <!-- 夾板測驗紙外觀 -->
+                    <div class="bg-[#fcfaf5] rounded-xl p-6 sm:p-10 shadow-xl border-t-[16px] border-[#594d42] relative mb-8">
+                        <!-- 100% CHECKED 印章 (全對時顯示) -->
+                        <div id="stamp-checked" class="hidden absolute top-4 right-4 sm:top-8 sm:right-8 stamp px-3 py-1.5 sm:px-5 sm:py-2 rounded text-lg sm:text-2xl text-center leading-tight pointer-events-none">
+                            100%<br>CHECKED
+                        </div>
+
+                        <h2 class="font-serifTC text-2xl sm:text-3xl font-black text-[#1f3b5c] mb-6 border-b-2 border-[#1f3b5c] pb-2">
+                            隨堂手帳測驗 🔍 終極試煉 <span class="font-hand text-xl font-normal">(Final Trial)</span>
+                        </h2>
+
+                        <div class="space-y-6" id="quiz-container">
+                            <!-- 第 1 題 -->
+                            <div class="quiz-item" data-answer="B">
+                                <p class="font-hand text-xl sm:text-2xl text-[#222] mb-2">1. The jacket ______ Dad NT$2,000.</p>
+                                <div class="flex flex-wrap items-center gap-3">
+                                    <button onclick="answerQuiz(this, 'A')" class="quiz-opt px-4 py-1.5 rounded-full border-2 border-gray-300 font-hand text-lg hover:bg-gray-100 transition">(A) spent</button>
+                                    <button onclick="answerQuiz(this, 'B')" class="quiz-opt px-4 py-1.5 rounded-full border-2 border-gray-300 font-hand text-lg hover:bg-gray-100 transition">(B) cost</button>
+                                    <span class="quiz-note hidden bg-[#fcf1a4] text-xs sm:text-sm px-3 py-1.5 rounded shadow-sm text-[#4f4607]">
+                                        💡 解析：主詞 The jacket 為「物」
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- 第 2 題 -->
+                            <div class="quiz-item" data-answer="B">
+                                <p class="font-hand text-xl sm:text-2xl text-[#222] mb-2">2. It ______ me 20 minutes to walk to school.</p>
+                                <div class="flex flex-wrap items-center gap-3">
+                                    <button onclick="answerQuiz(this, 'A')" class="quiz-opt px-4 py-1.5 rounded-full border-2 border-gray-300 font-hand text-lg hover:bg-gray-100 transition">(A) spent</button>
+                                    <button onclick="answerQuiz(this, 'B')" class="quiz-opt px-4 py-1.5 rounded-full border-2 border-gray-300 font-hand text-lg hover:bg-gray-100 transition">(B) takes</button>
+                                    <span class="quiz-note hidden bg-[#fcf1a4] text-xs sm:text-sm px-3 py-1.5 rounded shadow-sm text-[#4f4607]">
+                                        💡 解析：It + 時間，且後方為 to walk
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- 第 3 題 -->
+                            <div class="quiz-item" data-answer="B">
+                                <p class="font-hand text-xl sm:text-2xl text-[#222] mb-2">3. What ______ Pam going to do this weekend?</p>
+                                <div class="flex flex-wrap items-center gap-3">
+                                    <button onclick="answerQuiz(this, 'A')" class="quiz-opt px-4 py-1.5 rounded-full border-2 border-gray-300 font-hand text-lg hover:bg-gray-100 transition">(A) will</button>
+                                    <button onclick="answerQuiz(this, 'B')" class="quiz-opt px-4 py-1.5 rounded-full border-2 border-gray-300 font-hand text-lg hover:bg-gray-100 transition">(B) is</button>
+                                    <span class="quiz-note hidden bg-[#fcf1a4] text-xs sm:text-sm px-3 py-1.5 rounded shadow-sm text-[#4f4607]">
+                                        💡 解析：與 going to 搭配，Pam 為單數
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- 第 4 題 -->
+                            <div class="quiz-item" data-answer="B">
+                                <p class="font-hand text-xl sm:text-2xl text-[#222] mb-2">4. After Jane's parents ______ home, she will take a train.</p>
+                                <div class="flex flex-wrap items-center gap-3">
+                                    <button onclick="answerQuiz(this, 'A')" class="quiz-opt px-4 py-1.5 rounded-full border-2 border-gray-300 font-hand text-lg hover:bg-gray-100 transition">(A) will get</button>
+                                    <button onclick="answerQuiz(this, 'B')" class="quiz-opt px-4 py-1.5 rounded-full border-2 border-gray-300 font-hand text-lg hover:bg-gray-100 transition">(B) get</button>
+                                    <span class="quiz-note hidden bg-[#fcf1a4] text-xs sm:text-sm px-3 py-1.5 rounded shadow-sm text-[#4f4607]">
+                                        💡 解析：超級陷阱！After 引導的時間子句用現在代未來
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 結語與下課前自我檢核 -->
+                    <div class="bg-[#523620] text-[#f5ebd4] rounded-xl p-6 sm:p-8 shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
+                        <div class="space-y-3 flex-1">
+                            <h3 class="font-serifTC text-2xl font-bold">時光手帳，紀錄完畢！</h3>
+                            <p class="font-hand text-xl sm:text-2xl text-[#ffdf99]">
+                                You <span class="underline decoration-[#d9534f] decoration-2">spent</span> great time on English, and it <span class="underline decoration-[#d9534f] decoration-2">will pay off</span>!
+                            </p>
+                            <div class="pt-2 space-y-2 text-sm">
+                                <p class="font-bold text-[#e6c2a5]">下課前自我檢核：</p>
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="checkbox" onchange="checkSelfChecklist()" class="self-check w-4 h-4 accent-[#b83227]">
+                                    <span>認出未來標籤？</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="checkbox" onchange="checkSelfChecklist()" class="self-check w-4 h-4 accent-[#b83227]">
+                                    <span>區分 will / be going to？</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="checkbox" onchange="checkSelfChecklist()" class="self-check w-4 h-4 accent-[#b83227]">
+                                    <span>熟記 4 大花費公式？</span>
+                                </label>
+                            </div>
+                            <p id="final-cheer" class="hidden text-sm font-bold text-[#a3e4b3] pt-2">
+                                🎉 準備好迎接段考了嗎？祝你考試順利！
+                            </p>
+                        </div>
+
+                        <!-- A+ 笑臉拍立得 -->
+                        <div class="polaroid rotate-3 w-40 shrink-0 text-center">
+                            <div class="bg-[#fffdf0] h-28 flex items-center justify-center gap-2 rounded-sm border border-gray-200">
+                                <span class="text-5xl">😊</span>
+                                <span class="font-hand text-4xl font-black text-[#b83227]">A+</span>
+                            </div>
+                            <p class="font-hand text-xs text-gray-500 mt-2">Good Job!</p>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+
+        <!-- 底部頁尾 -->
+        <footer class="text-center text-[#e8dcc4]/80 text-xs mt-4 pb-4">
+            時光文法手帳 · Unit 6 互動學習網頁 ｜ Vintage Traveler's Notebook Edition
+        </footer>
+    </div>
+
+    <script>
+        // 切換頂部手帳標籤
+        function switchTab(tabId) {
+            // 隱藏所有面板
+            document.querySelectorAll('.tab-panel').forEach(panel => {
+                panel.classList.remove('active');
+            });
+            // 移除所有按鈕 active 狀態
+            document.querySelectorAll('.nav-tab').forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            // 顯示目標面板與按鈕
+            const targetPanel = document.getElementById('panel-' + tabId);
+            const targetBtn = document.getElementById('tab-' + tabId);
+            if (targetPanel) targetPanel.classList.add('active');
+            if (targetBtn) targetBtn.classList.add('active');
+
+            // 回到頂部方便閱讀
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Ch.1 時間座標卡片展開/收合
+        function toggleMarkerDetail(card) {
+            const detail = card.querySelector('.marker-detail');
+            if (detail) {
+                detail.classList.toggle('hidden');
+            }
+        }
+
+        // Ch.2 成雙量詞切換
+        function selectPairWord(word, zh, emoji) {
+            document.getElementById('pair-word').textContent = word;
+            document.getElementById('pair-word-2').textContent = word;
+            document.getElementById('pair-zh').textContent = zh;
+            document.getElementById('pair-emoji').textContent = emoji;
+
+            // 高亮當前按鈕
+            document.querySelectorAll('.pair-btn').forEach(btn => {
+                if (btn.textContent.trim() === word) {
+                    btn.classList.add('bg-[#fcf1a4]', 'border-[#b83227]', 'font-bold');
+                } else {
+                    btn.classList.remove('bg-[#fcf1a4]', 'border-[#b83227]', 'font-bold');
+                }
+            });
+        }
+
+        // Ch.3 花費動詞矩陣高亮對應卡片
+        function highlightCostCard(type) {
+            const ids = ['card-spend', 'card-pay', 'card-cost', 'card-take'];
+            ids.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) {
+                    el.classList.remove('ring-4', 'ring-[#b83227]', 'scale-[1.02]');
+                }
+            });
+
+            let targetIds = [];
+            if (type === 'person-money') targetIds = ['card-spend', 'card-pay'];
+            if (type === 'person-time') targetIds = ['card-spend'];
+            if (type === 'thing-money') targetIds = ['card-cost'];
+            if (type === 'thing-time') targetIds = ['card-take'];
+
+            targetIds.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) {
+                    el.classList.add('ring-4', 'ring-[#b83227]', 'scale-[1.02]');
+                    el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }
+            });
+        }
+
+        // 陷阱除錯卡點擊揭示
+        function revealTrap(card) {
+            const wrong = card.querySelector('.trap-wrong');
+            const fix = card.querySelector('.trap-fix');
+            if (wrong) wrong.classList.add('strike-red');
+            if (fix) fix.classList.remove('hidden');
+        }
+
+        // 終極試煉測驗作答
+        let answeredCorrect = new Set();
+        function answerQuiz(btn, choice) {
+            const item = btn.closest('.quiz-item');
+            const answer = item.getAttribute('data-answer');
+            const note = item.querySelector('.quiz-note');
+            const buttons = item.querySelectorAll('.quiz-opt');
+
+            // 重置選項樣式
+            buttons.forEach(b => {
+                b.classList.remove('circle-red', 'bg-[#e6f5ea]', 'border-[#2d6a4f]', 'text-[#2d6a4f]', 'opacity-50');
+            });
+
+            if (choice === answer) {
+                btn.classList.add('circle-red');
+                if (note) note.classList.remove('hidden');
+                answeredCorrect.add(item);
+            } else {
+                btn.classList.add('opacity-50');
+                if (note) note.classList.remove('hidden');
+            }
+
+            // 如果 4 題都答對，蓋上 100% CHECKED 印章
+            if (answeredCorrect.size === 4) {
+                document.getElementById('stamp-checked').classList.remove('hidden');
+            }
+        }
+
+        // 自我檢核清單
+        function checkSelfChecklist() {
+            const checks = document.querySelectorAll('.self-check');
+            const allChecked = Array.from(checks).every(c => c.checked);
+            const cheer = document.getElementById('final-cheer');
+            if (allChecked) {
+                cheer.classList.remove('hidden');
+            } else {
+                cheer.classList.add('hidden');
+            }
+        }
+    </script>
+</body>
+</html>
